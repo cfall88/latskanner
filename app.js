@@ -6,6 +6,11 @@ const COLORS = ["#ff9fc6", "#7fd0ff", "#ffb45e", "#8fe3a6", "#cdb7ff", "#ff9d8a"
 let phase = "start", facing = "user", cards = null, song = null, count = 0;
 let stream = null, wakeLock = null, sound = null, slowTimer = 0;
 
+// Add ?logg to the address to see what the player and the camera report.
+const logBox = new URLSearchParams(location.search).has("logg") ? document.body.appendChild(document.createElement("pre")) : null;
+if (logBox) logBox.style.cssText = "position:fixed;left:8px;top:8px;z-index:9;margin:0;padding:8px;max-height:70vh;overflow:auto;background:#fff;color:#000;font:14px/1.35 monospace;user-select:text";
+const log = (...x) => { if (logBox) logBox.textContent += `${(performance.now() / 1000).toFixed(1)} ${x.join(" ")}\n`; };
+
 /* ---------- What the screen says ---------- */
 
 const clock = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
@@ -82,10 +87,10 @@ function loadPlayer() {
         width: "100%", height: "100%",
         playerVars: { autoplay: 1, playsinline: 1, rel: 0, iv_load_policy: 3, disablekb: 1, fs: 0, hl: "sv", origin: location.origin },
         events: {
-          onReady: () => { yt = p; ready(); },
+          onReady: () => { log("player ready"); yt = p; ready(); },
           onStateChange: e => onPlayer(e.data),
-          onError: tryNext,
-          onAutoplayBlocked: () => show("blocked"),
+          onError: e => { log("player error", e.data); tryNext(); },
+          onAutoplayBlocked: () => { log("autoplay blocked"); show("blocked"); },
         },
       });
     };
@@ -116,6 +121,7 @@ function start() {
   slowTimer = setTimeout(() => { if (phase === "load") show("slow"); }, 7000);
   yt.unMute();
   yt.setVolume(100);
+  log("load", song.key, song.ids[song.i]);
   yt.loadVideoById({ videoId: song.ids[song.i], startSeconds: 0 });
 }
 
@@ -126,6 +132,7 @@ function tryNext() {
 }
 
 function onPlayer(s) {
+  log("player state", s);
   if (!song) return;
   if (s === 1) { clearTimeout(slowTimer); show("play"); }
   else if (s === 2 && phase === "play") show("pause");
@@ -183,6 +190,7 @@ async function openCamera() {
   const can = track.getCapabilities ? track.getCapabilities() : {};
   if ((can.focusMode || []).includes("continuous")) track.applyConstraints({ advanced: [{ focusMode: "continuous" }] }).catch(() => {});
   track.onended = () => { if (!document.hidden && phase !== "start") setTimeout(openCamera, 800); };
+  log("camera", set.width, "x", set.height, set.facingMode || "?", native ? "own reader" : "jsQR");
   video.srcObject = stream;
   await video.play().catch(() => {});
   return true;
