@@ -392,11 +392,16 @@ async function load() {
   const place = new Map(songs.map((s, i) => [key(s), i]));
   heard = saved.get("hörda", []).map(k => place.get(k)).filter(i => i != null);
   const old = saved.get("spel", null);
-  if (old && old.count === songs.length && old.phase !== "won") {
+  if (old && old.phase !== "won") {
     $("resume").hidden = false;
     $("resume").onclick = () => {
       G = old;
-      if (G.phase === "roll" || G.phase === "listen") { G.phase = "spin"; G.pocket = null; }
+      const newList = G.count !== songs.length;      // the song list was updated since the game was saved
+      if (G.phase !== "reveal" || newList) {
+        if (G.phase === "reveal") { me().line.forEach(x => delete x.now); G.turn = (G.turn + 1) % G.players.length; }
+        G.phase = "spin"; G.pocket = null; G.slot = null;
+      }
+      if (newList) { const fresh = Game.deal(songs, G.mix, heard, Game.POCKETS); G.wheel = G.wheel.map((w, n) => (w.y ? w : { i: fresh[n], y: 0 })); }
       begin();
     };
   }
