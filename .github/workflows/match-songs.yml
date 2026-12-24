@@ -4,9 +4,6 @@ name: Match songs
 # and compares the years with MusicBrainz (result on the branches "years-0" to "years-11").
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [tools/recheck.txt]
 
 permissions:
   contents: write
