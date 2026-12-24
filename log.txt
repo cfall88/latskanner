@@ -1,0 +1,20 @@
+OK       1954 | {1954: 3} | Bill Haley & His Comets - Rock Around the Clock
+OK       1961 | {1961: 1} | Ben E. King - Stand by Me
+NOANSWER 1966 | {} | The Troggs - Wild Thing
+OK       1970 | {1970: 4} | Mungo Jerry - In the Summertime
+OK       1977 | {1977: 2} | David Bowie - Heroes
+OK       1981 | {1981: 2} | Bucks Fizz - Making Your Mind Up
+OK       1984 | {1984: 4} | Tina Turner - What's Love Got to Do with It
+OK       1987 | {1987: 8} | Rick Astley - Never Gonna Give You Up
+OK       1992 | {1992: 2} | Billy Ray Cyrus - Achy Breaky Heart
+OK       1999 | {1999: 14} | Backstreet Boys - I Want It That Way
+OK       2004 | {2004: 8} | Green Day - Boulevard of Broken Dreams
+EARLIER  2011 | {2010: 1, 2011: 25} | Maroon 5 - Moves Like Jagger
+NOANSWER 2018 | {} | Netta - Toy
+UNKNOWN  1967 | {} | Östen Warnerbring - Som en dröm
+OK       1976 | {1976: 1} | ABBA - Dancing Queen
+OK       1987 | {1987: 1} | Lena Philipsson - Dansa i neon
+OK       1996 | {1996: 2} | One More Time - Den vilda
+OK       2004 | {2004: 4} | Gyllene Tider - En sten vid en sjö i en skog
+OK       2011 | {2011: 7} | Eric Saade - Popular
+OK       2022 | {2022: 2} | Cornelia Jakobs - Hold Me Closer
