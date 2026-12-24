@@ -25,13 +25,15 @@ import requests
 from ytmusicapi import YTMusic
 
 CARD_LIST = "https://hitster.jumboplay.com/hitster-assets/gameset_database.json"
-SETS = [s.strip() for s in os.environ.get("SETS", "aaaa0044").split(",") if s.strip()]
+SETS = [s.strip() for s in os.environ.get("SETS", "aaaa0044,aaaa0045").split(",") if s.strip()]
 OUT = "out"
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36",
       "Accept-Language": "en;q=0.9"}
 SPOTIFY_ID = re.compile(r"(?:^|[/:])([0-9A-Za-z]{22})(?:$|\?)")
-WRONG_VERSION = re.compile(r"\b(live|karaoke|cover|remix|instrumental|tribute|sped up|slowed|nightcore|8d|reaction|"
-                           r"lyrics?|demo|acoustic|akustisk|medley|re-?recorded|session|rehearsal)\b", re.I)
+WRONG_VERSION = re.compile(r"\b(live|karaoke|kar|covers?|covered|remix|instrumental|tribute|sped up|slowed|nightcore|8d|"
+                           r"reaction|demo|acoustic|akustisk|medley|re-?recorded|session|rehearsal|made famous|"
+                           r"in the style of|originally performed|backing track|lullaby|8.?bit|workout|christmas version|"
+                           r"classic version|piano version|sing king|tutorial|mashup|konsert|allsång)\b", re.I)
 local = threading.local()
 
 
@@ -140,9 +142,9 @@ def score(song, item, kind):
     else:
         d = 0.5
     s = 0.45 * t + 0.35 * a + 0.2 * d
-    extra = set(w.lower() for w in WRONG_VERSION.findall(title)) - set(w.lower() for w in WRONG_VERSION.findall(song["title"]))
-    if extra - {"lyrics", "lyric"}:
-        s -= 0.25
+    found = {w.lower() for w in WRONG_VERSION.findall(f"{title} | {artists}")}
+    if found - {w.lower() for w in WRONG_VERSION.findall(f'{song["title"]} | {song["artist"]}')}:
+        s -= 0.35
     return round(s, 3)
 
 
@@ -172,11 +174,12 @@ def match(number, track):
     videos = sorted((p for p in picks.values() if p["kind"] == "videos"), key=lambda p: -p["score"])
     # The album recording first, then the music video, then the runners-up.
     order = [p for pair in zip(songs[:3] + [None] * 3, videos[:3] + [None] * 3) for p in pair if p]
-    if songs and videos and videos[0]["score"] > songs[0]["score"] + 0.12:
+    if songs and videos and videos[0]["score"] > songs[0]["score"] + 0.03:
         order.sort(key=lambda p: -p["score"])
     keep = []
     for p in order:
-        if p["score"] < 0.62 or len(keep) == 4:
+        # A backup has to be the same recording; the first video may be a slightly worse match.
+        if len(keep) == 3 or p["score"] < (0.88 if keep else 0.62):
             continue
         p["embed"] = can_embed(p["id"])
         if p["embed"] == 200:
@@ -207,7 +210,7 @@ def main():
             rows = list(pool.map(lambda c: match(*c), sorted(cards.items())))
         check[sku] = rows
         cards_out[sku] = {str(x["card"]): [p["id"] for p in x["picks"]] for x in rows if x.get("picks")}
-        weak = [x for x in rows if not x.get("picks") or x["picks"][0]["score"] < 0.8]
+        weak = [x for x in rows if not x.get("picks") or x["picks"][0]["score"] < 0.95]
         print(sku, "matched", len(cards_out[sku]), "of", len(cards), "| to check by eye:", len(weak))
         for x in weak[:60]:
             best = (x.get("picks") or [{}])[0]

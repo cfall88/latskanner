@@ -6,7 +6,7 @@ on:
     inputs:
       sets:
         description: Box numbers from the card address, separated by commas
-        default: aaaa0044
+        default: aaaa0044,aaaa0045
   push:
     branches: [main]
     paths:
@@ -30,7 +30,7 @@ jobs:
       - run: pip install --quiet requests ytmusicapi
       - name: Match
         env:
-          SETS: ${{ inputs.sets || 'aaaa0044' }}
+          SETS: ${{ inputs.sets || 'aaaa0044,aaaa0045' }}
         run: |
           mkdir -p out
           python tools/match_cards.py 2>&1 | tee out/log.txt
