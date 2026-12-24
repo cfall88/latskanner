@@ -19,7 +19,7 @@ const played = () => (yt && yt.getCurrentTime && yt.getCurrentTime()) || 0;
 const SCREENS = {
   wait:    { head: "Visa ett kort", sub: "Håll QR-koden mot kameran, ungefär 30 cm från surfplattan." },
   load:    { head: "Vilket år", ask: 1, sub: () => `Låt ${count} startar`, keys: ["reveal"] },
-  slow:    { head: "Vilket år", ask: 1, sub: "Kommer det reklam? Tryck på Visa videon för att hoppa över den.", keys: ["reveal"] },
+  slow:    { head: "Vilket år", ask: 1, sub: "Kommer det reklam? Tryck på Visa videon för att hoppa över den.", main: "Prova en annan video", keys: ["reveal"] },
   play:    { head: "Vilket år", ask: 1, sub: () => `Låt ${count}, ${clock(played())}`, main: "Pausa", keys: ["again", "reveal"] },
   pause:   { head: "Pausad", sub: () => `Låt ${count}, ${clock(played())}`, main: "Fortsätt", keys: ["again", "reveal"] },
   end:     { head: "Låten är slut", sub: "Håll upp nästa kort.", main: "Spela igen", keys: ["reveal"] },
@@ -276,6 +276,7 @@ $("go").onclick = async () => {
 $("toggle").onclick = () => {
   if (phase === "nocam") { show("wait"); openCamera(); }
   else if (phase === "offline") { loadPlayer(); show("load"); ytReady.then(start, () => show("offline")); }
+  else if (phase === "slow") tryNext();
   else if (phase === "play") yt.pauseVideo();
   else if (phase === "end") { yt.seekTo(0, true); yt.playVideo(); }
   else yt.playVideo();

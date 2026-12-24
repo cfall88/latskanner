@@ -1,0 +1,541 @@
+# year|artist|title|s   (s = Swedish). The year is when this recording was first released.
+1954|Bill Haley & His Comets|Rock Around the Clock
+1955|Little Richard|Tutti Frutti
+1956|Elvis Presley|Heartbreak Hotel
+1956|Elvis Presley|Hound Dog
+1956|Johnny Cash|I Walk the Line
+1956|Harry Belafonte|Day-O (The Banana Boat Song)
+1957|Elvis Presley|Jailhouse Rock
+1957|Paul Anka|Diana
+1957|Jerry Lee Lewis|Great Balls of Fire
+1957|Buddy Holly|That'll Be the Day
+1958|Chuck Berry|Johnny B. Goode
+1958|Ritchie Valens|La Bamba
+1958|The Everly Brothers|All I Have to Do Is Dream
+1958|Peggy Lee|Fever
+1958|Domenico Modugno|Nel blu, dipinto di blu (Volare)
+1959|Ray Charles|What'd I Say
+1960|Chubby Checker|The Twist
+1960|Elvis Presley|It's Now or Never
+1961|Ben E. King|Stand by Me
+1961|Elvis Presley|Can't Help Falling in Love
+1962|Little Eva|The Loco-Motion
+1963|The Beatles|She Loves You
+1963|The Ronettes|Be My Baby
+1963|Cliff Richard|Summer Holiday
+1964|The Animals|The House of the Rising Sun
+1964|Roy Orbison|Oh, Pretty Woman
+1964|The Kinks|You Really Got Me
+1964|The Beatles|A Hard Day's Night
+1964|Gigliola Cinquetti|Non ho l'età
+1965|The Rolling Stones|(I Can't Get No) Satisfaction
+1965|The Beatles|Yesterday
+1965|Bob Dylan|Like a Rolling Stone
+1965|The Byrds|Mr. Tambourine Man
+1965|The Mamas & The Papas|California Dreamin'
+1965|James Brown|I Got You (I Feel Good)
+1965|Tom Jones|It's Not Unusual
+1965|Sam the Sham & The Pharaohs|Wooly Bully
+1966|The Rolling Stones|Paint It, Black
+1966|The Beach Boys|Good Vibrations
+1966|The Monkees|I'm a Believer
+1966|The Supremes|You Can't Hurry Love
+1966|Percy Sledge|When a Man Loves a Woman
+1966|The Troggs|Wild Thing
+1966|Frank Sinatra|Strangers in the Night
+1967|Aretha Franklin|Respect
+1967|Procol Harum|A Whiter Shade of Pale
+1967|The Doors|Light My Fire
+1967|Van Morrison|Brown Eyed Girl
+1967|Louis Armstrong|What a Wonderful World
+1967|Sandie Shaw|Puppet on a String
+1967|The Turtles|Happy Together
+1967|The Beatles|All You Need Is Love
+1968|The Beatles|Hey Jude
+1968|Otis Redding|(Sittin' On) The Dock of the Bay
+1968|Steppenwolf|Born to Be Wild
+1968|Marvin Gaye|I Heard It Through the Grapevine
+1968|Mary Hopkin|Those Were the Days
+1969|Creedence Clearwater Revival|Bad Moon Rising
+1969|Creedence Clearwater Revival|Proud Mary
+1969|Elvis Presley|Suspicious Minds
+1969|David Bowie|Space Oddity
+1969|The Archies|Sugar, Sugar
+1969|Neil Diamond|Sweet Caroline
+1969|The Beatles|Here Comes the Sun
+1969|Shocking Blue|Venus
+1969|Frank Sinatra|My Way
+1970|The Beatles|Let It Be
+1970|Simon & Garfunkel|Bridge Over Troubled Water
+1970|Mungo Jerry|In the Summertime
+1970|The Jackson 5|ABC
+1970|Black Sabbath|Paranoid
+1971|John Lennon|Imagine
+1971|Led Zeppelin|Stairway to Heaven
+1971|Don McLean|American Pie
+1971|Bill Withers|Ain't No Sunshine
+1971|John Denver|Take Me Home, Country Roads
+1971|T. Rex|Get It On
+1972|Neil Young|Heart of Gold
+1972|Stevie Wonder|Superstition
+1972|Elton John|Rocket Man
+1972|Deep Purple|Smoke on the Water
+1972|Vicky Leandros|Après toi
+1973|Elton John|Goodbye Yellow Brick Road
+1973|Pink Floyd|Money
+1973|Dolly Parton|Jolene
+1973|Bob Dylan|Knockin' on Heaven's Door
+1973|Suzi Quatro|Can the Can
+1974|Carl Douglas|Kung Fu Fighting
+1974|The Rubettes|Sugar Baby Love
+1974|Lynyrd Skynyrd|Sweet Home Alabama
+1974|George McCrae|Rock Your Baby
+1975|Queen|Bohemian Rhapsody
+1975|Hot Chocolate|You Sexy Thing
+1975|KC & The Sunshine Band|That's the Way (I Like It)
+1975|Bruce Springsteen|Born to Run
+1975|Rod Stewart|Sailing
+1976|Boney M.|Daddy Cool
+1976|Smokie|Living Next Door to Alice
+1976|Queen|Somebody to Love
+1976|Brotherhood of Man|Save Your Kisses for Me
+1977|Bee Gees|Stayin' Alive
+1977|Fleetwood Mac|Dreams
+1977|Queen|We Are the Champions
+1977|David Bowie|Heroes
+1977|Baccara|Yes Sir, I Can Boogie
+1977|Donna Summer|I Feel Love
+1977|Boney M.|Ma Baker
+1977|Bonnie Tyler|It's a Heartache
+1978|Gloria Gaynor|I Will Survive
+1978|Village People|Y.M.C.A.
+1978|Boney M.|Rivers of Babylon
+1978|Boney M.|Rasputin
+1978|Dire Straits|Sultans of Swing
+1978|Kate Bush|Wuthering Heights
+1978|John Travolta & Olivia Newton-John|You're the One That I Want
+1978|Earth, Wind & Fire|September
+1978|Toto|Hold the Line
+1979|Michael Jackson|Don't Stop 'Til You Get Enough
+1979|AC/DC|Highway to Hell
+1979|The Buggles|Video Killed the Radio Star
+1979|Pink Floyd|Another Brick in the Wall, Pt. 2
+1979|The Police|Message in a Bottle
+1979|Sister Sledge|We Are Family
+1979|Electric Light Orchestra|Don't Bring Me Down
+1979|Dschinghis Khan|Dschinghis Khan
+1980|Blondie|Call Me
+1980|Bob Marley & The Wailers|Could You Be Loved
+1980|Dolly Parton|9 to 5
+1980|Queen|Another One Bites the Dust
+1980|AC/DC|Back in Black
+1980|Johnny Logan|What's Another Year
+1981|Kim Wilde|Kids in America
+1981|Soft Cell|Tainted Love
+1981|Journey|Don't Stop Believin'
+1981|Phil Collins|In the Air Tonight
+1981|Queen & David Bowie|Under Pressure
+1981|Bucks Fizz|Making Your Mind Up
+1982|Survivor|Eye of the Tiger
+1982|Toto|Africa
+1982|Dexys Midnight Runners|Come On Eileen
+1982|Culture Club|Do You Really Want to Hurt Me
+1982|Nicole|Ein bißchen Frieden
+1982|Laura Branigan|Gloria
+1983|Culture Club|Karma Chameleon
+1983|Eurythmics|Sweet Dreams (Are Made of This)
+1983|Bonnie Tyler|Total Eclipse of the Heart
+1983|The Police|Every Breath You Take
+1983|Cyndi Lauper|Girls Just Want to Have Fun
+1983|Irene Cara|Flashdance... What a Feeling
+1983|Lionel Richie|All Night Long (All Night)
+1983|David Bowie|Let's Dance
+1983|Gazebo|I Like Chopin
+1983|Nena|99 Luftballons
+1984|Wham!|Wake Me Up Before You Go-Go
+1984|Wham!|Last Christmas
+1984|George Michael|Careless Whisper
+1984|Alphaville|Forever Young
+1984|Prince|Purple Rain
+1984|Bruce Springsteen|Dancing in the Dark
+1984|Bruce Springsteen|Born in the U.S.A.
+1984|Ray Parker Jr.|Ghostbusters
+1984|Kenny Loggins|Footloose
+1984|Tina Turner|What's Love Got to Do with It
+1984|Queen|I Want to Break Free
+1984|Queen|Radio Ga Ga
+1984|Madonna|Like a Virgin
+1984|Stevie Wonder|I Just Called to Say I Love You
+1984|Modern Talking|You're My Heart, You're My Soul
+1985|Dire Straits|Money for Nothing
+1985|Tears for Fears|Everybody Wants to Rule the World
+1985|Huey Lewis & The News|The Power of Love
+1985|Simple Minds|Don't You (Forget About Me)
+1985|Madonna|Into the Groove
+1985|USA for Africa|We Are the World
+1985|Sandra|(I'll Never Be) Maria Magdalena
+1985|a-ha|The Sun Always Shines on T.V.
+1985|Modern Talking|Cheri, Cheri Lady
+1985|Falco|Rock Me Amadeus
+1985|Bobbysocks!|La det swinge
+1985|Kate Bush|Running Up That Hill (A Deal with God)
+1986|Bon Jovi|Livin' on a Prayer
+1986|The Bangles|Walk Like an Egyptian
+1986|Peter Gabriel|Sledgehammer
+1986|Samantha Fox|Touch Me (I Want Your Body)
+1986|Chris de Burgh|The Lady in Red
+1986|Berlin|Take My Breath Away
+1986|Sandra Kim|J'aime la vie
+1987|Rick Astley|Never Gonna Give You Up
+1987|Whitney Houston|I Wanna Dance with Somebody (Who Loves Me)
+1987|Bill Medley & Jennifer Warnes|(I've Had) The Time of My Life
+1987|U2|With or Without You
+1987|Starship|Nothing's Gonna Stop Us Now
+1987|George Michael|Faith
+1987|Pet Shop Boys|It's a Sin
+1987|Johnny Logan|Hold Me Now
+1987|Michael Jackson|Bad
+1987|The Pogues|Fairytale of New York
+1988|Bobby McFerrin|Don't Worry Be Happy
+1988|Tracy Chapman|Fast Car
+1988|Enya|Orinoco Flow
+1988|The Proclaimers|I'm Gonna Be (500 Miles)
+1989|Kaoma|Lambada
+1989|Tina Turner|The Best
+1989|Black Box|Ride on Time
+1989|Phil Collins|Another Day in Paradise
+1989|Technotronic|Pump Up the Jam
+1989|Madonna|Like a Prayer
+1989|Billy Joel|We Didn't Start the Fire
+1990|Sinéad O'Connor|Nothing Compares 2 U
+1990|MC Hammer|U Can't Touch This
+1990|Vanilla Ice|Ice Ice Baby
+1990|Madonna|Vogue
+1990|Snap!|The Power
+1991|R.E.M.|Losing My Religion
+1991|Nirvana|Smells Like Teen Spirit
+1991|Bryan Adams|(Everything I Do) I Do It for You
+1991|Michael Jackson|Black or White
+1991|Metallica|Enter Sandman
+1992|Whitney Houston|I Will Always Love You
+1992|Eric Clapton|Tears in Heaven
+1992|Snap!|Rhythm Is a Dancer
+1992|Billy Ray Cyrus|Achy Breaky Heart
+1993|Haddaway|What Is Love
+1993|2 Unlimited|No Limit
+1993|Meat Loaf|I'd Do Anything for Love (But I Won't Do That)
+1993|Culture Beat|Mr. Vain
+1993|UB40|(I Can't Help) Falling in Love with You
+1994|The Cranberries|Zombie
+1994|Wet Wet Wet|Love Is All Around
+1994|Mariah Carey|All I Want for Christmas Is You
+1994|Elton John|Can You Feel the Love Tonight
+1994|Seal|Kiss from a Rose
+1995|Coolio|Gangsta's Paradise
+1995|Oasis|Wonderwall
+1995|Take That|Back for Good
+1995|Shaggy|Boombastic
+1995|Secret Garden|Nocturne
+1996|Spice Girls|Wannabe
+1996|Fugees|Killing Me Softly With His Song
+1996|Gina G|Ooh Aah... Just a Little Bit
+1997|Aqua|Barbie Girl
+1997|Natalie Imbruglia|Torn
+1997|Hanson|MMMBop
+1997|The Verve|Bitter Sweet Symphony
+1997|Chumbawamba|Tubthumping
+1997|Robbie Williams|Angels
+1997|Céline Dion|My Heart Will Go On
+1997|Backstreet Boys|Everybody (Backstreet's Back)
+1997|Katrina & The Waves|Love Shine a Light
+1998|Cher|Believe
+1998|Britney Spears|...Baby One More Time
+1998|Goo Goo Dolls|Iris
+1998|Aerosmith|I Don't Want to Miss a Thing
+1998|Dana International|Diva
+1999|Lou Bega|Mambo No. 5
+1999|Ricky Martin|Livin' la Vida Loca
+1999|Santana|Smooth
+1999|Backstreet Boys|I Want It That Way
+1999|Bomfunk MC's|Freestyler
+1999|Darude|Sandstorm
+2000|Bon Jovi|It's My Life
+2000|Britney Spears|Oops!... I Did It Again
+2000|Anastacia|I'm Outta Love
+2000|Eminem|Stan
+2000|Olsen Brothers|Fly on the Wings of Love
+2001|Kylie Minogue|Can't Get You Out of My Head
+2001|Shakira|Whenever, Wherever
+2001|Nickelback|How You Remind Me
+2002|Las Ketchup|The Ketchup Song (Aserejé)
+2002|Eminem|Lose Yourself
+2002|Avril Lavigne|Complicated
+2002|t.A.T.u.|All the Things She Said
+2003|Beyoncé|Crazy in Love
+2003|OutKast|Hey Ya!
+2003|The White Stripes|Seven Nation Army
+2003|50 Cent|In da Club
+2003|O-Zone|Dragostea Din Tei
+2003|Evanescence|Bring Me to Life
+2004|Usher|Yeah!
+2004|Franz Ferdinand|Take Me Out
+2004|Green Day|Boulevard of Broken Dreams
+2004|Ruslana|Wild Dances
+2005|Madonna|Hung Up
+2005|Coldplay|Fix You
+2005|Crazy Frog|Axel F
+2005|Helena Paparizou|My Number One
+2005|Daniel Powter|Bad Day
+2006|Gnarls Barkley|Crazy
+2006|Shakira|Hips Don't Lie
+2006|Justin Timberlake|SexyBack
+2006|Amy Winehouse|Rehab
+2006|Lordi|Hard Rock Hallelujah
+2007|Rihanna|Umbrella
+2007|MIKA|Grace Kelly
+2007|Timbaland|Apologize
+2008|Katy Perry|I Kissed a Girl
+2008|Katy Perry|Hot N Cold
+2008|Lady Gaga|Poker Face
+2008|Coldplay|Viva la Vida
+2008|Beyoncé|Single Ladies (Put a Ring on It)
+2008|Kings of Leon|Sex on Fire
+2008|Duffy|Mercy
+2009|The Black Eyed Peas|I Gotta Feeling
+2009|Lady Gaga|Bad Romance
+2009|Alexander Rybak|Fairytale
+2009|JAY-Z|Empire State of Mind
+2010|Shakira|Waka Waka (This Time for Africa)
+2010|Adele|Rolling in the Deep
+2010|Bruno Mars|Just the Way You Are
+2010|Lena|Satellite
+2010|Rihanna|Only Girl (In the World)
+2011|Adele|Someone Like You
+2011|LMFAO|Party Rock Anthem
+2011|Gotye|Somebody That I Used to Know
+2011|Maroon 5|Moves Like Jagger
+2011|Rihanna|We Found Love
+2011|Carly Rae Jepsen|Call Me Maybe
+2012|PSY|Gangnam Style
+2012|The Lumineers|Ho Hey
+2012|Passenger|Let Her Go
+2013|Daft Punk|Get Lucky
+2013|Pharrell Williams|Happy
+2013|Miley Cyrus|Wrecking Ball
+2013|Ylvis|The Fox (What Does the Fox Say?)
+2013|Emmelie de Forest|Only Teardrops
+2013|Idina Menzel|Let It Go
+2014|Mark Ronson|Uptown Funk
+2014|Taylor Swift|Shake It Off
+2014|Meghan Trainor|All About That Bass
+2014|Ed Sheeran|Thinking Out Loud
+2014|Sia|Chandelier
+2014|Conchita Wurst|Rise Like a Phoenix
+2015|Adele|Hello
+2015|Justin Bieber|Sorry
+2015|Drake|Hotline Bling
+2015|Lukas Graham|7 Years
+2015|Major Lazer|Lean On
+2015|Alan Walker|Faded
+2016|Justin Timberlake|Can't Stop the Feeling!
+2016|Rag'n'Bone Man|Human
+2017|Ed Sheeran|Shape of You
+2017|Luis Fonsi|Despacito
+2017|Camila Cabello|Havana
+2018|Lady Gaga & Bradley Cooper|Shallow
+2018|Ariana Grande|thank u, next
+2018|George Ezra|Shotgun
+2018|Netta|Toy
+2019|Billie Eilish|bad guy
+2019|Tones And I|Dance Monkey
+2019|The Weeknd|Blinding Lights
+2019|Dua Lipa|Don't Start Now
+2020|BTS|Dynamite
+2021|Olivia Rodrigo|drivers license
+2021|Måneskin|Zitti e buoni
+2021|Adele|Easy On Me
+2021|Elton John & Dua Lipa|Cold Heart
+2022|Harry Styles|As It Was
+2022|Taylor Swift|Anti-Hero
+2023|Miley Cyrus|Flowers
+2023|Käärijä|Cha Cha Cha
+2023|Dua Lipa|Dance The Night
+2024|Sabrina Carpenter|Espresso
+2024|Billie Eilish|Birds of a Feather
+2024|Benson Boone|Beautiful Things
+2024|ROSÉ & Bruno Mars|APT.
+1950|Povel Ramel|Far, jag kan inte få upp min kokosnöt|s
+1959|Owe Thörnqvist|Varm korv boogie|s
+1959|Lill-Babs|Är du kär i mej ännu, Klas-Göran?|s
+1960|Siw Malmkvist|Tunna skivor|s
+1962|Monica Zetterlund|Sakta vi gå genom stan|s
+1963|Monica Zetterlund|En gång i Stockholm|s
+1964|Sven-Ingvars|Fröken Fräken|s
+1965|Hep Stars|Cadillac|s
+1965|Cornelis Vreeswijk|Brev från kolonien|s
+1966|Hep Stars|Sunny Girl|s
+1966|Lill Lindfors & Svante Thuresson|Nygammal vals|s
+1967|Östen Warnerbring|Som en dröm|s
+1968|Claes-Göran Hederström|Det börjar verka kärlek, banne mej|s
+1969|Tommy Körberg|Judy, min vän|s
+1969|Lasse Berghagen|Teddybjörnen Fredriksson|s
+1970|Björn & Benny|Hej, gamle man!|s
+1971|Family Four|Vita vidder|s
+1972|Ted Gärdestad|Jag vill ha en egen måne|s
+1972|Fred Åkerström|Jag ger dig min morgon|s
+1972|Hoola Bandoola Band|Vem kan man lita på?|s
+1973|Ted Gärdestad|Sol, vind och vatten|s
+1973|ABBA|Ring Ring|s
+1973|Blue Swede|Hooked on a Feeling|s
+1974|ABBA|Waterloo|s
+1974|Nationalteatern|Livet är en fest|s
+1975|ABBA|Mamma Mia|s
+1975|ABBA|SOS|s
+1975|Björn Skifs|Michelangelo|s
+1975|Lasse Berghagen|Jennie, Jennie|s
+1975|Harpo|Moviestar|s
+1975|Svenne & Lotta|Bang en boomerang|s
+1976|ABBA|Dancing Queen|s
+1976|ABBA|Fernando|s
+1976|ABBA|Money, Money, Money|s
+1977|ABBA|The Name of the Game|s
+1977|Magnus Uggla|Varning på stan|s
+1977|Forbes|Beatles|s
+1978|ABBA|Summer Night City|s
+1978|Björn Skifs|Det blir alltid värre framåt natten|s
+1978|Ulf Lundell|Snart kommer änglarna att landa|s
+1978|Mikael Wiehe|Titanic (Andraklasspassagerarens sista sång)|s
+1979|ABBA|Gimme! Gimme! Gimme! (A Man After Midnight)|s
+1979|ABBA|Chiquitita|s
+1979|Gyllene Tider|Flickorna på TV2|s
+1979|Ted Gärdestad|Satellit|s
+1980|ABBA|The Winner Takes It All|s
+1980|ABBA|Super Trouper|s
+1980|Tomas Ledin|Just nu!|s
+1980|Gyllene Tider|När vi två blir en|s
+1980|Ebba Grön|Staten och kapitalet|s
+1981|ABBA|One of Us|s
+1981|Björn Skifs|Fångad i en dröm|s
+1981|Mikael Wiehe|Flickan och kråkan|s
+1981|Ebba Grön|800 grader|s
+1982|Gyllene Tider|Sommartider|s
+1982|Ulf Lundell|Öppna landskap|s
+1982|Tomas Ledin|Sommaren är kort|s
+1982|Chips|Dag efter dag|s
+1983|Carola|Främling|s
+1984|Herreys|Diggiloo Diggiley|s
+1985|Kikki Danielsson|Bra vibrationer|s
+1985|Ulf Lundell|(Oh la la) Jag vill ha dig|s
+1986|Europe|The Final Countdown|s
+1986|Lena Philipsson|Kärleken är evig|s
+1986|Style|Dover-Calais|s
+1986|Lasse Holm & Monica Törnell|E' de' det här du kallar kärlek|s
+1987|Lotta Engberg|Fyra Bugg & en Coca-Cola|s
+1987|Lena Philipsson|Dansa i neon|s
+1987|Triad|Tänd ett ljus|s
+1988|Roxette|Listen to Your Heart|s
+1988|Tommy Körberg|Stad i ljus|s
+1989|Orup|Regn hos mig|s
+1989|Eva Dahlgren|Ängeln i rummet|s
+1989|Tommy Nilsson|En dag|s
+1989|Jerry Williams|Did I Tell You|s
+1990|Björn Afzelius|Tusen bitar|s
+1990|Tomas Ledin|En del av mitt hjärta|s
+1990|Ainbusk|Jag mötte Lassie|s
+1991|Carola|Fångad av en stormvind|s
+1991|Roxette|Joyride|s
+1991|Eva Dahlgren|Vem tänder stjärnorna|s
+1991|Army of Lovers|Crucified|s
+1991|Sven-Ingvars|Två mörka ögon|s
+1992|Lisa Nilsson|Himlen runt hörnet|s
+1992|Ace of Base|All That She Wants|s
+1992|Dr. Alban|It's My Life|s
+1992|Roxette|How Do You Do!|s
+1993|Ted Gärdestad|För kärlekens skull|s
+1993|Arvingarna|Eloise|s
+1993|Ace of Base|The Sign|s
+1993|Stakka Bo|Here We Go|s
+1994|Rednex|Cotton Eye Joe|s
+1994|GES|När vi gräver guld i USA|s
+1994|Nordman|Vandraren|s
+1994|Tommy Nilsson|Öppna din dörr|s
+1994|Roxette|Sleeping in My Car|s
+1995|Jan Johansen|Se på mej|s
+1996|The Cardigans|Lovefool|s
+1996|One More Time|Den vilda|s
+1996|Gyllene Tider|Gå & fiska!|s
+1997|Kent|Om du var här|s
+1997|Robyn|Show Me Love|s
+1997|Blond|Bara hon älskar mig|s
+1997|Magnus Uggla|Kung för en dag|s
+1998|The Cardigans|My Favourite Game|s
+1998|Emilia|Big Big World|s
+1998|Meja|All 'Bout the Money|s
+1998|Jill Johnson|Kärleken är|s
+1998|Petter|Vinden har vänt|s
+1999|Kent|Musik Non Stop|s
+1999|Charlotte Perrelli|Tusen och en natt|s
+1999|Andreas Johnson|Glorious|s
+2000|Håkan Hellström|Känn ingen sorg för mig Göteborg|s
+2000|The Ark|It Takes a Fool to Remain Sane|s
+2000|Alcazar|Crying at the Discoteque|s
+2000|The Hives|Hate to Say I Told You So|s
+2000|Roger Pontare|När vindarna viskar mitt namn|s
+2000|Barbados|Se mig|s
+2001|Friends|Lyssna till ditt hjärta|s
+2002|Håkan Hellström|Kom igen Lena!|s
+2002|Afro-dite|Never Let It Go|s
+2002|Kent|Dom andra|s
+2002|Caesars|Jerk It Out|s
+2003|Per Gessle|Här kommer alla känslorna (på en och samma gång)|s
+2003|Fame|Give Me Your Love|s
+2004|Lena Philipsson|Det gör ont|s
+2004|Gyllene Tider|En sten vid en sjö i en skog|s
+2005|Martin Stenmarck|Las Vegas|s
+2005|Linda Bengtzing|Alla flickor|s
+2005|Timbuktu|Alla vill till himmelen men ingen vill dö|s
+2005|Nanne Grönvall|Håll om mig|s
+2006|Basshunter|Boten Anna|s
+2006|Carola|Evighet|s
+2006|Peter Bjorn and John|Young Folks|s
+2006|Martin Stenmarck|Sjumilakliv|s
+2007|The Ark|The Worrying Kind|s
+2007|Måns Zelmerlöw|Cara Mia|s
+2007|Lars Winnerbäck|Om du lämnade mig nu|s
+2007|Robyn|With Every Heartbeat|s
+2008|Veronica Maggio|Måndagsbarn|s
+2008|Veronica Maggio|Stopp|s
+2008|Charlotte Perrelli|Hero|s
+2008|Agnes|Release Me|s
+2009|Malena Ernman|La voix|s
+2010|Robyn|Dancing On My Own|s
+2010|Swedish House Mafia|One|s
+2010|Oskar Linnros|Från och med du|s
+2010|Eric Saade|Manboy|s
+2011|Avicii|Levels|s
+2011|Veronica Maggio|Jag kommer|s
+2011|Eric Saade|Popular|s
+2012|Loreen|Euphoria|s
+2012|Swedish House Mafia|Don't You Worry Child|s
+2012|Icona Pop|I Love It|s
+2012|Panetoz|Dansa pausa|s
+2012|First Aid Kit|Emmylou|s
+2013|Avicii|Wake Me Up|s
+2013|Håkan Hellström|Det kommer aldrig va över för mig|s
+2013|Laleh|Goliat|s
+2014|Sanna Nielsen|Undo|s
+2015|Måns Zelmerlöw|Heroes|s
+2015|Zara Larsson|Lush Life|s
+2016|Frans|If I Were Sorry|s
+2016|Laleh|Bara få va mig själv|s
+2017|Robin Bengtsson|I Can't Go On|s
+2018|Benjamin Ingrosso|Dance You Off|s
+2019|John Lundvik|Too Late for Love|s
+2020|Victor Leksell|Svag|s
+2020|The Mamas|Move|s
+2021|ABBA|Don't Shut Me Down|s
+2021|Tusse|Voices|s
+2022|Cornelia Jakobs|Hold Me Closer|s
+2023|Loreen|Tattoo|s
+2024|Marcus & Martinus|Unforgettable|s
+2025|KAJ|Bara bada bastu|s
