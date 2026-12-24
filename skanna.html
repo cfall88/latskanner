@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Skanna kort</title>
+<meta name="description" content="Håll upp ett musikkort mot kameran så spelas låten.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffd83d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+/* The page is one bright colour on purpose: it tells the whole table that a card was read,
+   and it lights up the card that is held above the screen. */
+:root{--bg:#ffd83d;--ink:#22103a;--soft:rgba(255,255,255,.56);
+  --gap:clamp(14px,2.6vw,36px);--big:clamp(54px,min(10.5vw,19vh),168px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg);height:100%}
+body{margin:0;height:100dvh;color:var(--ink);overflow:hidden;
+  font:500 clamp(18px,2.1vw,28px)/1.35 "Familjen Grotesk",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;user-select:none}
+h1,p{margin:0}
+h1{font-weight:700;font-size:var(--big);line-height:.94;letter-spacing:-.03em}
+button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:18px;cursor:pointer;
+  min-height:clamp(60px,10.5vh,92px);padding:.3em 1.1em;background:var(--soft);touch-action:manipulation}
+button.main{background:var(--ink);color:var(--bg)}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:5px solid var(--ink);outline-offset:4px}
+
+/* Paint order from the back: video player, page colour, the colour that floods in, everything else. */
+.bg,.flood{position:fixed;inset:0;z-index:-1;background:var(--bg);pointer-events:none}
+.flood{clip-path:circle(0 at var(--x,50%) var(--y,50%))}
+.flood.go{animation:flood .5s cubic-bezier(.3,.7,.3,1) forwards}
+@keyframes flood{to{clip-path:circle(150vmax at var(--x) var(--y))}}
+
+main{height:100%;display:grid;gap:var(--gap);
+  padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
+  grid-template:"stage cam" minmax(0,1fr) "keys cam" auto / minmax(0,1fr) min(42vw,calc(100dvh - 190px))}
+.stage{grid-area:stage;position:relative;display:flex;flex-direction:column;justify-content:center;gap:.9em}
+.ask{display:flex;align-items:flex-end}
+.ask b{font-size:2.5em;line-height:.72;margin:0 0 .035em .04em;transform-origin:50% 96%}
+body:not([data-ask]) .ask b{display:none}
+body[data-phase=play] .ask b{animation:tick 1.15s ease-in-out infinite alternate}
+@keyframes tick{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+.sub{font-variant-numeric:tabular-nums;font-size:1.12em;max-width:24em;overflow-wrap:anywhere}
+body[data-video] .ask,body[data-video] .sub{visibility:hidden}
+.keys{grid-area:keys;display:flex;flex-wrap:wrap;gap:clamp(10px,1.3vw,18px);min-height:clamp(60px,10.5vh,92px)}
+
+.player{position:absolute;inset:0;z-index:-2;border-radius:28px;overflow:hidden;background:#000}
+.player iframe{display:block;width:100%;height:100%;border:0}
+body[data-video] .player{z-index:5}
+
+.side{grid-area:cam;align-self:center;display:grid;gap:clamp(10px,1.6vh,18px)}
+.cam{position:relative;aspect-ratio:1;border:clamp(7px,.9vw,12px) solid var(--ink);border-radius:clamp(26px,3.4vw,46px);
+  overflow:hidden;background:var(--ink)}
+.cam video{width:100%;height:100%;object-fit:cover;display:block}
+.cam.mirror video{transform:scaleX(-1)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.aim{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.92}
+.cam.hit .aim{stroke:var(--bg);stroke-width:4}
+.under{display:flex;align-items:center;justify-content:space-between;gap:16px;line-height:1.2}
+.under button{min-height:56px;padding:.2em .9em;font-size:.86em;flex:none}
+
+/* Start screen */
+body[data-phase=start] .game,body:not([data-phase=start]) .first{display:none}
+.first{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.2vh,34px);grid-area:1/1/3/2}
+.first h1{font-size:clamp(50px,min(9.6vw,17vh),150px)}
+.first .how{max-width:24em}
+.pick{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}
+.pick legend{padding:0;margin-bottom:.45em}
+.pick label{position:relative;display:flex;align-items:center;min-height:60px;padding:0 1.1em;border-radius:18px;background:var(--soft);font-weight:700;cursor:pointer}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.pick label:has(:checked){background:#fff;box-shadow:inset 0 0 0 5px var(--ink)}
+.pick label:has(:focus-visible){outline:5px solid var(--ink);outline-offset:4px}
+.first .main{align-self:flex-start;font-size:1.3em;padding-inline:1.5em}
+.small{font-size:.74em}
+a{color:inherit;font-weight:700}
+
+@media (orientation:portrait){
+  :root{--big:clamp(54px,min(16.5vw,12vh),168px)}
+  body{font-size:clamp(18px,3.5vw,32px)}
+  main{grid-template:"cam" auto "stage" minmax(0,1fr) "keys" auto / minmax(0,1fr)}
+  .side{width:min(100%,46dvh);justify-self:center}
+  .first{grid-area:2/1/4/2;justify-content:flex-start}
+  .first h1{font-size:clamp(50px,min(16vw,10vh),150px)}
+}
+@media (max-width:620px){.keys button{flex:1 1 40%}.keys .main{flex-basis:100%}body[data-phase=start] .side{width:min(56%,24dvh)}}
+@media (prefers-reduced-motion:reduce){.flood.go,.ask b{animation:none!important}}
+</style>
+</head>
+<body data-phase="start">
+<div class="bg"></div>
+<div class="flood" id="flood"></div>
+
+<main>
+  <section class="first">
+    <h1>Skanna kort</h1>
+    <p class="how">Lägg surfplattan mitt på bordet. Håll upp ett kort så spelas låten. Nästa kort startar nästa låt.</p>
+    <fieldset class="pick">
+      <legend>Vilken kamera ska läsa korten?</legend>
+      <label><input type="radio" name="cam" value="user" checked>Framkameran</label>
+      <label><input type="radio" name="cam" value="environment">Bakre kameran</label>
+    </fieldset>
+    <button class="main" id="go">Starta spelet</button>
+    <p class="small">För de svenska Hitster-lådorna. Låtarna spelas från YouTube. <a href="./">Spela utan kort</a></p>
+  </section>
+
+  <section class="stage game">
+    <div class="player"><div id="yt"></div></div>
+    <h1 class="ask"><span id="head">Visa ett kort</span><b aria-hidden="true">?</b></h1>
+    <p class="sub" id="sub" role="status"></p>
+  </section>
+  <div class="keys game">
+    <button class="main" id="toggle" hidden>Pausa</button>
+    <button id="again" hidden>Från början</button>
+    <button id="reveal" hidden>Visa videon</button>
+  </div>
+
+  <div class="side">
+    <div class="cam" id="cam">
+      <video id="video" class="game" playsinline muted></video>
+      <svg class="game" viewBox="0 0 100 100" aria-hidden="true"><path class="aim" d="M22 34V28a6 6 0 0 1 6-6h6M66 22h6a6 6 0 0 1 6 6v6M78 66v6a6 6 0 0 1-6 6h-6M34 78h-6a6 6 0 0 1-6-6v-6"/></svg>
+      <svg class="first" viewBox="0 0 100 100" aria-hidden="true" style="background:#ff9fc6">
+        <g transform="rotate(-9 50 50)"><rect x="21" y="21" width="58" height="58" rx="6" fill="#fff"/>
+        <g fill="none" stroke="#22103a" stroke-width="3.4"><rect x="29.7" y="29.7" width="11.6" height="11.6"/><rect x="58.7" y="29.7" width="11.6" height="11.6"/><rect x="29.7" y="58.7" width="11.6" height="11.6"/></g>
+        <path fill="#22103a" d="M33.700 33.700h3.600v3.600h-3.600zM62.700 33.700h3.600v3.600h-3.600zM33.700 62.700h3.600v3.600h-3.600zM46 28h4v4h-4zM50 34h4v6h-4zM46 42h4v4h-4zM28 47h6v4h-6zM38 47h4v4h-4zM46 50h8v4h-8zM58 47h4v4h-4zM66 47h6v4h-6zM46 58h4v6h-4zM50 66h4v6h-4zM58 58h4v4h-4zM66 55h4v6h-4zM62 64h4v4h-4zM68 66h4v6h-4zM57 68h4v4h-4z"/></g>
+      </svg>
+    </div>
+    <div class="under game"><p id="tip">Nästa tur? Håll bara upp nästa kort.</p><button id="flip">Byt kamera</button></div>
+  </div>
+</main>
+
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

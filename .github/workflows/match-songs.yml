@@ -1,6 +1,7 @@
 name: Match songs
 
-# Finds YouTube videos and checks the years for tools/songs.txt. The result ends up on the branch "data".
+# Finds YouTube videos for tools/songs.txt (result on the branch "data")
+# and compares the years with MusicBrainz (result on the branches "years-0" to "years-5").
 on:
   workflow_dispatch:
   push:
@@ -10,12 +11,21 @@ on:
 permissions:
   contents: write
 
-concurrency: match-songs
-
 jobs:
   match:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {task: videos, branch: data}
+          - {task: years 0 6, branch: years-0}
+          - {task: years 1 6, branch: years-1}
+          - {task: years 2 6, branch: years-2}
+          - {task: years 3 6, branch: years-3}
+          - {task: years 4 6, branch: years-4}
+          - {task: years 5 6, branch: years-5}
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,14 +34,14 @@ jobs:
       - run: pip install --quiet requests ytmusicapi
       - run: |
           mkdir -p out
-          python tools/match_songs.py 2>&1 | tee out/log.txt
-      - name: Save on the data branch
+          timeout 1200 python tools/match_songs.py ${{ matrix.task }} 2>&1 | tee out/log.txt
+      - name: Save the result on its own branch
         if: always()
         run: |
           cd out
-          git init -q -b data
+          git init -q -b result
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -q -m "Song matches from run ${{ github.run_number }}"
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
+          git commit -q -m "${{ matrix.task }}, run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" result:${{ matrix.branch }}

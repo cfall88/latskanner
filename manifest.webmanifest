@@ -1,7 +1,7 @@
 {
-  "name": "Låtskanner",
-  "short_name": "Låtskanner",
-  "description": "Håll upp ett musikkort mot kameran så spelas låten.",
+  "name": "Låtrouletten",
+  "short_name": "Låtrouletten",
+  "description": "Snurra hjulet, lyssna och placera låten rätt på din tidslinje.",
   "lang": "sv",
   "start_url": "./",
   "scope": "./",

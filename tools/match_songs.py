@@ -7,7 +7,7 @@ import concurrent.futures as cf
 import json
 import os
 import re
-import threading
+import sys
 import time
 
 import requests
@@ -86,21 +86,12 @@ def first_year(song):
     return (min(years) if years else None), len(years)
 
 
-def main():
-    os.makedirs("out", exist_ok=True)
+def find_videos():
     songs = list(read_list())
     print(len(songs), "songs,", sum(s["s"] for s in songs), "Swedish")
-
-    def all_years():
-        for s in songs:
-            s["mb"], s["mb_n"] = first_year(s)
-            time.sleep(1.05)
-    t = threading.Thread(target=all_years)
-    t.start()
     with cf.ThreadPoolExecutor(8) as pool:
         for s, (keep, rest) in zip(songs, pool.map(videos, songs)):
             s["picks"], s["rest"] = keep, rest
-    t.join()
     out = [{"t": s["title"], "a": s["artist"], "y": s["year"], "s": s["s"], "v": [p["id"] for p in s["picks"]]} for s in songs if s["picks"]]
     json.dump(out, open("out/songs.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(songs, open("out/check.json", "w"), ensure_ascii=False, indent=0)
@@ -109,10 +100,19 @@ def main():
         p = (s["picks"] or [{}])[0]
         if not p or p["score"] < .95:
             print("VIDEO", s["artist"], "-", s["title"], "=>", p.get("artist"), "-", p.get("title"), p.get("score"))
-    for s in songs:
-        if s["mb"] != s["year"]:
-            print("YEAR", s["year"], "| musicbrainz", s["mb"], f'({s["mb_n"]})', "|", s["artist"], "-", s["title"])
+
+
+def check_years(part, parts):
+    """MusicBrainz takes one question a second, so the list is split over several machines."""
+    for s in list(read_list())[part::parts]:
+        y, n = first_year(s)
+        print("OK  " if y == s["year"] else "YEAR", s["year"], "| musicbrainz", y, f"({n})", "|", s["artist"], "-", s["title"], flush=True)
+        time.sleep(1.05)
 
 
 if __name__ == "__main__":
-    main()
+    os.makedirs("out", exist_ok=True)
+    if sys.argv[1] == "videos":
+        find_videos()
+    else:
+        check_years(int(sys.argv[2]), int(sys.argv[3]))

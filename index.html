@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Låtskanner</title>
-<meta name="description" content="Håll upp ett musikkort mot kameran så spelas låten.">
+<title>Låtrouletten</title>
+<meta name="description" content="Snurra hjulet, lyssna och placera låten rätt på din tidslinje.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffd83d">
 <link rel="manifest" href="manifest.webmanifest">
@@ -13,127 +13,170 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
-/* The page is one bright colour on purpose: it tells the whole table that a card was read,
-   and it lights up the card that is held above the screen. */
-:root{--bg:#ffd83d;--ink:#22103a;--soft:rgba(255,255,255,.56);
-  --gap:clamp(14px,2.6vw,36px);--big:clamp(54px,min(10.5vw,19vh),168px)}
+/* The page has the colour of the player whose turn it is. Red always means "the song playing now":
+   the ball, the chosen place on the timeline and the year when it is shown. */
+:root{--bg:#ffd83d;--ink:#22103a;--red:#e0261f;--soft:rgba(255,255,255,.56);--gap:clamp(12px,2.2vw,30px);
+  --h1:clamp(38px,min(6.2vw,11.4vh),104px);--low:clamp(150px,29vh,236px)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{background:var(--bg);height:100%}
 body{margin:0;height:100dvh;color:var(--ink);overflow:hidden;
-  font:500 clamp(18px,2.1vw,28px)/1.35 "Familjen Grotesk",system-ui,sans-serif;
+  font:500 clamp(18px,1.95vw,27px)/1.3 "Familjen Grotesk",system-ui,sans-serif;
   -webkit-tap-highlight-color:transparent;user-select:none}
-h1,p{margin:0}
-h1{font-weight:700;font-size:var(--big);line-height:.94;letter-spacing:-.03em}
-button{font:inherit;font-weight:700;color:inherit;border:0;border-radius:18px;cursor:pointer;
-  min-height:clamp(60px,10.5vh,92px);padding:.3em 1.1em;background:var(--soft);touch-action:manipulation}
-button.main{background:var(--ink);color:var(--bg)}
+h1,p,ol{margin:0;padding:0}
+h1{font-weight:700;font-size:var(--h1);line-height:.96;letter-spacing:-.03em;overflow-wrap:anywhere}
+h1.long{font-size:calc(var(--h1)*.72)}
+a{color:inherit;font-weight:700}
+button,input{font:inherit;color:inherit}
+button{font-weight:700;border:0;border-radius:18px;cursor:pointer;min-height:clamp(54px,8.6vh,76px);padding:.25em 1em;background:var(--soft);touch-action:manipulation}
+button.main{background:var(--ink);color:var(--bg);font-size:1.18em}
+.keys button:not(.main){font-size:.94em;padding-inline:.76em}
 button:active{transform:translateY(2px)}
-button:focus-visible{outline:5px solid var(--ink);outline-offset:4px}
-
-/* Paint order from the back: video player, page colour, the colour that floods in, everything else. */
+:focus-visible{outline:5px solid var(--ink);outline-offset:4px}
 .bg,.flood{position:fixed;inset:0;z-index:-1;background:var(--bg);pointer-events:none}
 .flood{clip-path:circle(0 at var(--x,50%) var(--y,50%))}
-.flood.go{animation:flood .5s cubic-bezier(.3,.7,.3,1) forwards}
+.flood.go{animation:flood .55s cubic-bezier(.3,.7,.3,1) forwards}
 @keyframes flood{to{clip-path:circle(150vmax at var(--x) var(--y))}}
 
 main{height:100%;display:grid;gap:var(--gap);
   padding:max(var(--gap),env(safe-area-inset-top)) max(var(--gap),env(safe-area-inset-right)) max(var(--gap),env(safe-area-inset-bottom)) max(var(--gap),env(safe-area-inset-left));
-  grid-template:"stage cam" minmax(0,1fr) "keys cam" auto / minmax(0,1fr) min(42vw,calc(100dvh - 190px))}
-.stage{grid-area:stage;position:relative;display:flex;flex-direction:column;justify-content:center;gap:.9em}
-.ask{display:flex;align-items:flex-end}
-.ask b{font-size:2.5em;line-height:.72;margin:0 0 .035em .04em;transform-origin:50% 96%}
-body:not([data-ask]) .ask b{display:none}
-body[data-phase=play] .ask b{animation:tick 1.15s ease-in-out infinite alternate}
-@keyframes tick{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
-.sub{font-variant-numeric:tabular-nums;font-size:1.12em;max-width:24em;overflow-wrap:anywhere}
-body[data-video] .ask,body[data-video] .sub{visibility:hidden}
-.keys{grid-area:keys;display:flex;flex-wrap:wrap;gap:clamp(10px,1.3vw,18px);min-height:clamp(60px,10.5vh,92px)}
+  grid-template:"table info" minmax(0,1fr) "line line" auto / min(50vw,calc(100dvh - var(--low))) minmax(0,1fr)}
+body[data-phase=setup] main{grid-template:"table info" minmax(0,1fr) / min(39vw,84dvh) minmax(0,1fr)}
+body[data-phase=setup] .play,body:not([data-phase=setup]) .form{display:none}
 
+/* The wheel */
+.table{grid-area:table;position:relative}
 .player{position:absolute;inset:0;z-index:-2;border-radius:28px;overflow:hidden;background:#000}
 .player iframe{display:block;width:100%;height:100%;border:0}
 body[data-video] .player{z-index:5}
+.box{position:absolute;inset:0;display:grid;place-items:center;container-type:size}
+.wheel{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh);container-type:size}
+.disc{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+.disc text{font-weight:700;text-anchor:middle;dominant-baseline:central}
+.p0 path{fill:var(--ink)}.p0 text{fill:#fff}.p1 path{fill:#fff}.p1 text{fill:var(--ink)}
+.used path{fill:var(--bg)}.used text{fill:var(--ink);font-size:23px}
+.ball{position:absolute;left:50%;top:50%;width:5.4cqmin;height:5.4cqmin;margin:-2.7cqmin;border-radius:50%;background:var(--red);box-shadow:inset -.5cqmin -.7cqmin 0 rgba(34,16,58,.3);will-change:transform}
+.hub{position:absolute;left:50%;top:50%;width:46cqmin;height:46cqmin;margin:-23cqmin;border-radius:50%;padding:0;display:grid;place-items:center;
+  background:#fff;color:var(--ink);font-size:11cqmin;line-height:1;letter-spacing:-.03em}
+.hub:active{transform:none}
+.hub span{display:block}
+body[data-hub=go] .hub{background:var(--ink);color:var(--bg);animation:beat 1.3s ease-in-out infinite alternate}
+body[data-hub=roll] .hub{background:var(--ink)}
+body[data-hub=year] .hub{background:var(--red);color:#fff;font-size:17cqmin}
+body[data-hub=ask] .hub span{font-size:3.1em;transform-origin:50% 88%}
+body[data-hub=ask][data-sound] .hub span{animation:tick 1.15s ease-in-out infinite alternate}
+@keyframes beat{to{transform:scale(1.045)}}
+@keyframes tick{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
 
-.side{grid-area:cam;align-self:center;display:grid;gap:clamp(10px,1.6vh,18px)}
-.cam{position:relative;aspect-ratio:1;border:clamp(7px,.9vw,12px) solid var(--ink);border-radius:clamp(26px,3.4vw,46px);
-  overflow:hidden;background:var(--ink)}
-.cam video{width:100%;height:100%;object-fit:cover;display:block}
-.cam.mirror video{transform:scaleX(-1)}
-.cam svg{position:absolute;inset:0;width:100%;height:100%}
-.aim{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;opacity:.92}
-.cam.hit .aim{stroke:var(--bg);stroke-width:4}
-.under{display:flex;align-items:center;justify-content:space-between;gap:16px;line-height:1.2}
-.under button{min-height:56px;padding:.2em .9em;font-size:.86em;flex:none}
+/* What to do, and the score */
+.info{grid-area:info;display:flex;flex-direction:column;gap:clamp(9px,1.9vh,20px);overflow:auto;margin:-6px;padding:6px;scrollbar-width:none}
+.sub{overflow-wrap:anywhere}
+.sub b{font-weight:700}
+.keys{display:flex;flex-wrap:wrap;gap:8px}
+.score{list-style:none;display:grid;gap:9px;margin-top:auto}
+.score[data-many]{grid-template-columns:1fr 1fr}
+.score[data-many] li{min-height:clamp(38px,5.7vh,52px)}
+.score li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:clamp(44px,6.8vh,60px);padding:0 .7em;border-radius:14px;font-weight:700;
+  background:linear-gradient(90deg,var(--ink) var(--p),rgba(34,16,58,.17) 0) 0 100%/100% 8px no-repeat,var(--c);padding-bottom:6px}
+.score li.on{box-shadow:0 0 0 5px var(--ink)}
+.score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score b{font-size:1.45em;font-variant-numeric:tabular-nums}
+
+/* The timeline */
+.line{grid-area:line}
+.line p{margin-bottom:8px;font-size:.86em}
+.years{display:flex;flex-wrap:wrap;gap:8px;min-height:clamp(58px,10.4vh,84px)}
+.years>*{min-height:clamp(58px,10.4vh,84px);border-radius:14px;font-weight:700;font-size:clamp(21px,2.5vw,34px);font-variant-numeric:tabular-nums}
+.year{display:grid;place-items:center;padding:0 .5em;background:#fff}
+.year.new{background:var(--red);color:#fff}
+.gap{flex:1 1 46px;max-width:130px;padding:0;color:var(--red);font-size:clamp(30px,3.4vw,46px)!important;line-height:1}
+.gap.on{background:var(--red);color:#fff}
+/* A long timeline still fits on one row on a tablet lying down */
+@media (orientation:landscape){
+  .years[data-size=m]{gap:6px}.years[data-size=m]>*{font-size:clamp(19px,2.2vw,30px)}.years[data-size=m] .year{padding:0 .36em}.years[data-size=m] .gap{flex-basis:3.1vw}
+  .years[data-size=s]{gap:5px}.years[data-size=s]>*{font-size:clamp(16px,1.75vw,26px)}.years[data-size=s] .year{padding:0 .22em}.years[data-size=s] .gap{flex-basis:2.9vw}
+}
 
 /* Start screen */
-body[data-phase=start] .game,body:not([data-phase=start]) .first{display:none}
-.first{display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3.2vh,34px);grid-area:1/1/3/2}
-.first h1{font-size:clamp(50px,min(9.6vw,17vh),150px)}
-.first .how{max-width:24em}
-.pick{display:flex;flex-wrap:wrap;gap:10px;border:0;margin:0;padding:0}
-.pick legend{padding:0;margin-bottom:.45em}
-.pick label{position:relative;display:flex;align-items:center;min-height:60px;padding:0 1.1em;border-radius:18px;background:var(--soft);font-weight:700;cursor:pointer}
+.form{justify-content:safe center;font-size:.92em}
+.form h1{flex:none}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:.35em}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.name{display:flex;background:var(--c);border-radius:16px;box-shadow:inset 0 0 0 4px var(--ink)}
+.name input{flex:1;height:60px;border:0;background:none;padding:0 0 0 .8em;font-weight:700;user-select:text;outline-offset:-4px;border-radius:16px}
+.name input::placeholder{color:var(--ink);opacity:.72}
+.name button{background:none;min-height:0;width:54px;padding:0;font-size:1.3em}
+#add{min-height:60px}
+.two{display:flex;flex-wrap:wrap;gap:12px 28px}
+.pick div{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;display:flex;align-items:center;min-height:56px;padding:0 .9em;border-radius:16px;background:var(--soft);font-weight:700;cursor:pointer}
 .pick input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
 .pick label:has(:checked){background:#fff;box-shadow:inset 0 0 0 5px var(--ink)}
 .pick label:has(:focus-visible){outline:5px solid var(--ink);outline-offset:4px}
-.first .main{align-self:flex-start;font-size:1.3em;padding-inline:1.5em}
-.small{font-size:.74em}
+.small{font-size:.78em}
 
 @media (orientation:portrait){
-  :root{--big:clamp(54px,min(16.5vw,12vh),168px)}
-  body{font-size:clamp(18px,3.5vw,32px)}
-  main{grid-template:"cam" auto "stage" minmax(0,1fr) "keys" auto / minmax(0,1fr)}
-  .side{width:min(100%,46dvh);justify-self:center}
-  .first{grid-area:2/1/4/2;justify-content:flex-start}
-  .first h1{font-size:clamp(50px,min(16vw,10vh),150px)}
+  :root{--h1:clamp(36px,min(9.6vw,6.4vh),88px)}
+  body{font-size:clamp(17px,3.1vw,29px)}
+  body{overflow-y:auto}
+  main{height:auto;min-height:100dvh;grid-template:"table" min(88vw,42dvh) "info" minmax(min-content,1fr) "line" auto / minmax(0,1fr)}
+  body[data-many] main{grid-template-rows:min(80vw,34dvh) minmax(min-content,1fr) auto}
+  body[data-phase=setup] main{grid-template:"table" min(66vw,28dvh) "info" minmax(min-content,1fr) / minmax(0,1fr)}
+  .info{overflow:visible}
+  .score{grid-template-columns:1fr 1fr}
+  .years>*{font-size:clamp(20px,3.8vw,34px)}
 }
-@media (max-width:620px){.keys button{flex:1 1 40%}.keys .main{flex-basis:100%}body[data-phase=start] .side{width:min(56%,24dvh)}}
-@media (prefers-reduced-motion:reduce){.flood.go,.ask b{animation:none!important}}
+@media (max-width:620px){main{grid-template-rows:min(78vw,34dvh) minmax(min-content,1fr) auto}.keys button{flex:1 1 auto;padding-inline:.7em}.keys .main{flex-basis:100%}.score li{min-height:42px}.years>*,.years{min-height:52px}.name input,#add{height:52px;min-height:52px}}
+@media (prefers-reduced-motion:reduce){.flood.go,.hub,.hub span{animation:none!important}}
 </style>
 </head>
-<body data-phase="start">
+<body data-phase="setup" data-hub="ask" data-sound>
 <div class="bg"></div>
 <div class="flood" id="flood"></div>
 
 <main>
-  <section class="first">
-    <h1>Låtskanner</h1>
-    <p class="how">Lägg surfplattan mitt på bordet. Håll upp ett kort så spelas låten. Nästa kort startar nästa låt.</p>
-    <fieldset class="pick">
-      <legend>Vilken kamera ska läsa korten?</legend>
-      <label><input type="radio" name="cam" value="user" checked>Framkameran</label>
-      <label><input type="radio" name="cam" value="environment">Bakre kameran</label>
-    </fieldset>
-    <button class="main" id="go">Starta spelet</button>
-    <p class="small">För de svenska Hitster-lådorna. Låtarna spelas från YouTube.</p>
-  </section>
-
-  <section class="stage game">
+  <section class="table" id="table">
     <div class="player"><div id="yt"></div></div>
-    <h1 class="ask"><span id="head">Visa ett kort</span><b aria-hidden="true">?</b></h1>
-    <p class="sub" id="sub" role="status"></p>
+    <div class="box"><div class="wheel">
+      <svg class="disc" id="disc" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
+      <div class="ball" id="ball"></div>
+      <button class="hub" id="hub" type="button"><span id="hubText">?</span></button>
+    </div></div>
   </section>
-  <div class="keys game">
-    <button class="main" id="toggle" hidden>Pausa</button>
-    <button id="again" hidden>Från början</button>
-    <button id="reveal" hidden>Visa videon</button>
-  </div>
 
-  <div class="side">
-    <div class="cam" id="cam">
-      <video id="video" class="game" playsinline muted></video>
-      <svg class="game" viewBox="0 0 100 100" aria-hidden="true"><path class="aim" d="M22 34V28a6 6 0 0 1 6-6h6M66 22h6a6 6 0 0 1 6 6v6M78 66v6a6 6 0 0 1-6 6h-6M34 78h-6a6 6 0 0 1-6-6v-6"/></svg>
-      <svg class="first" viewBox="0 0 100 100" aria-hidden="true" style="background:#ff9fc6">
-        <g transform="rotate(-9 50 50)"><rect x="21" y="21" width="58" height="58" rx="6" fill="#fff"/>
-        <g fill="none" stroke="#22103a" stroke-width="3.4"><rect x="29.7" y="29.7" width="11.6" height="11.6"/><rect x="58.7" y="29.7" width="11.6" height="11.6"/><rect x="29.7" y="58.7" width="11.6" height="11.6"/></g>
-        <path fill="#22103a" d="M33.700 33.700h3.600v3.600h-3.600zM62.700 33.700h3.600v3.600h-3.600zM33.700 62.700h3.600v3.600h-3.600zM46 28h4v4h-4zM50 34h4v6h-4zM46 42h4v4h-4zM28 47h6v4h-6zM38 47h4v4h-4zM46 50h8v4h-8zM58 47h4v4h-4zM66 47h6v4h-6zM46 58h4v6h-4zM50 66h4v6h-4zM58 58h4v4h-4zM66 55h4v6h-4zM62 64h4v4h-4zM68 66h4v6h-4zM57 68h4v4h-4z"/></g>
-      </svg>
+  <form class="info form" id="form" autocomplete="off">
+    <h1>Låtrouletten</h1>
+    <p>Hjulet väljer en hemlig låt. Placera den rätt på din tidslinje så får du poäng.</p>
+    <fieldset><legend>Vilka spelar?</legend>
+      <div class="names" id="names"></div>
+    </fieldset>
+    <div class="two">
+      <fieldset class="pick"><legend>Poäng för att vinna</legend><div>
+        <label><input type="radio" name="goal" value="5">5</label>
+        <label><input type="radio" name="goal" value="7" checked>7</label>
+        <label><input type="radio" name="goal" value="10">10</label></div></fieldset>
+      <fieldset class="pick"><legend>Vilken musik?</legend><div>
+        <label><input type="radio" name="mix" value="alla" checked>Blandat</label>
+        <label><input type="radio" name="mix" value="svenska">Svenskt</label>
+        <label><input type="radio" name="mix" value="utlandska">Utländskt</label></div></fieldset>
     </div>
-    <div class="under game"><p id="tip">Nästa tur? Håll bara upp nästa kort.</p><button id="flip">Byt kamera</button></div>
-  </div>
+    <div class="keys"><button class="main" id="start" disabled>Hämtar låtarna</button><button type="button" id="resume" hidden>Fortsätt förra spelet</button></div>
+    <p class="small">Har ni Hitster-korten framme? <a href="skanna.html">Skanna dem i stället</a></p>
+  </form>
+
+  <section class="info play">
+    <h1 id="head"></h1>
+    <p class="sub" id="sub" role="status"></p>
+    <div class="keys" id="keys"></div>
+    <ol class="score" id="score" aria-label="Poäng"></ol>
+  </section>
+
+  <section class="line play"><p id="whose"></p><div class="years" id="years"></div></section>
 </main>
 
-<script src="rules.js"></script>
-<script src="app.js"></script>
+<script src="game-rules.js"></script>
+<script src="music.js"></script>
+<script src="roulette.js"></script>
 </body>
 </html>

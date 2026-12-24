@@ -1,0 +1,22 @@
+// node tools/test_game.js
+const assert = require("assert"), Game = require("../game-rules.js");
+const line = [1965, 1974, 1974, 1999].map(y => ({ y }));
+assert(Game.fits(line, 0, 1950) && Game.fits(line, 0, 1965) && !Game.fits(line, 0, 1966));
+assert(Game.fits(line, 1, 1970) && !Game.fits(line, 1, 1975) && !Game.fits(line, 1, 1960));
+assert(Game.fits(line, 2, 1974) && !Game.fits(line, 2, 1973));
+assert(Game.fits(line, 4, 1999) && Game.fits(line, 4, 2024) && !Game.fits(line, 4, 1998));
+assert.deepEqual(Game.insert(line, { y: 1980 }).map(x => x.y), [1965, 1974, 1974, 1980, 1999]);
+assert.deepEqual(Game.insert([], { y: 1980 }).map(x => x.y), [1980]);
+assert.deepEqual(Game.insert(line, { y: 2020 }).map(x => x.y).at(-1), 2020);
+const songs = [...Array(30)].map((_, i) => ({ y: 1960 + i, s: i % 3 === 0 ? 1 : 0 }));
+const a = Game.deal(songs, "alla", [], 24);
+assert.equal(new Set(a).size, 24);
+assert(Game.deal(songs, "svenska", [], 24).every(i => songs[i].s) && Game.deal(songs, "svenska", [], 24).length === 10);
+assert(Game.deal(songs, "utlandska", [], 24).every(i => !songs[i].s));
+const b = Game.deal(songs, "alla", a, 24);
+assert(b.slice(0, 6).every(i => !a.includes(i)), "unheard songs first");
+assert.deepEqual(b.slice(6, 9), a.slice(0, 3), "then the ones heard longest ago");
+assert.equal(Game.owner("Mormor"), "Mormors"); assert.equal(Game.owner("Lars"), "Lars"); assert.equal(Game.owner("Spelare 1"), "Spelare 1:s");
+assert.equal(Game.place(line, 0), "Före 1965"); assert.equal(Game.place(line, 4), "Efter 1999");
+assert.equal(Game.place(line, 1), "Mellan 1965 och 1974"); assert.equal(Game.place(line, 2), "Samma år som 1974");
+console.log("game rules ok");
