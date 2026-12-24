@@ -1,0 +1,20 @@
+OK       1956 | {1956: 2} | Elvis Presley - Heartbreak Hotel
+OK       1963 | {1963: 1} | Cliff Richard - Summer Holiday
+OK       1967 | {1967: 1} | Louis Armstrong - What a Wonderful World
+OK       1971 | {1971: 2} | Led Zeppelin - Stairway to Heaven
+EARLIER  1978 | {1977: 1, 1978: 3} | Gloria Gaynor - I Will Survive
+OK       1983 | {1983: 3} | Culture Club - Karma Chameleon
+OK       1984 | {1984: 4} | Modern Talking - You're My Heart, You're My Soul
+OK       1987 | {1987: 9} | Pet Shop Boys - It's a Sin
+EARLIER  1993 | {1992: 8, 1993: 40} | 2 Unlimited - No Limit
+OK       1999 | {1999: 3} | Darude - Sandstorm
+EARLIER  2005 | {2004: 1, 2005: 4} | Daniel Powter - Bad Day
+OK       2012 | {2012: 19} | PSY - Gangnam Style
+OK       2019 | {2019: 6} | The Weeknd - Blinding Lights
+NOANSWER 1969 | {} | Lasse Berghagen - Teddybjörnen Fredriksson
+OK       1977 | {1977: 1} | ABBA - The Name of the Game
+NOANSWER 1988 | {} | Tommy Körberg - Stad i ljus
+OK       1997 | {1997: 1} | Blond - Bara hon älskar mig
+OK       2005 | {2005: 4} | Linda Bengtzing - Alla flickor
+OK       2012 | {2012: 19} | Icona Pop - I Love It
+EARLIER  2024 | {1984: 1, 2001: 1, 2024: 2} | Marcus & Martinus - Unforgettable
