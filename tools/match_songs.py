@@ -3,6 +3,7 @@
 Finds YouTube videos for every song and compares each year with MusicBrainz, the open music database.
 Years that differ are listed in years.txt so they can be checked by hand; songs.txt always decides.
 """
+import collections
 import concurrent.futures as cf
 import json
 import os
@@ -34,8 +35,8 @@ FIXES = {
 PARTS = re.compile(r"\s*(?:&|,| and | och | feat\.? | with )\s*")
 
 
-def read_list():
-    for line in open("tools/songs.txt", encoding="utf-8"):
+def read_list(path="tools/songs.txt"):
+    for line in open(path, encoding="utf-8"):
         line = line.strip()
         if line and not line.startswith("#"):
             y, a, t, *f = line.split("|")
@@ -77,29 +78,27 @@ def videos(song):
     return keep, [p for p in order if p not in keep][:3]
 
 
-def first_year(song):
+def years_until(song):
+    """The release years MusicBrainz knows for this recording, up to and including the year in the list."""
     title = re.sub(r"[\(\[].*?[\)\]]", "", song["title"]).strip(" -") or song["title"].strip("()")
     lead = PARTS.split(song["artist"])[0] if song["artist"] not in ("Earth, Wind & Fire", "Simon & Garfunkel") else song["artist"]
-    q = 'recording:"{}" AND artist:"{}"'.format(title.replace('"', ""), lead)
-    for i in range(4):
+    q = 'recording:"{}" AND artist:"{}" AND firstreleasedate:[1900 TO {}-12-31]'.format(title.replace('"', ""), lead, song["year"])
+    for i in range(7):
         try:
             r = requests.get("https://musicbrainz.org/ws/2/recording", params={"query": q, "fmt": "json", "limit": 100}, headers=MB, timeout=30)
             if r.status_code == 200:
                 break
         except requests.RequestException:
             pass
-        time.sleep(3 * (i + 1))
+        time.sleep(2 + 3 * i)
     else:
-        return None, 0
-    years = []
+        return None
+    years = collections.Counter()
     for x in r.json().get("recordings", []):
-        name = x.get("title", "")
-        if mc.plain(name) != mc.plain(title) or mc.WRONG_VERSION.search(f'{name} {x.get("disambiguation", "")}') and not mc.WRONG_VERSION.search(title):
-            continue
-        y = (x.get("first-release-date") or "")[:4]
-        if y.isdigit():
-            years.append(int(y))
-    return (min(years) if years else None), len(years)
+        name, y = x.get("title", ""), (x.get("first-release-date") or "")[:4]
+        if y.isdigit() and mc.like(name, title) >= .9 and not mc.WRONG_VERSION.search(x.get("disambiguation", "")):
+            years[int(y)] += 1
+    return years
 
 
 def find_videos():
@@ -121,10 +120,15 @@ def find_videos():
 
 def check_years(part, parts):
     """MusicBrainz takes one question a second, so the list is split over several machines."""
-    for s in list(read_list())[part::parts]:
-        y, n = first_year(s)
-        print("OK  " if y == s["year"] else "YEAR", s["year"], "| musicbrainz", y, f"({n})", "|", s["artist"], "-", s["title"], flush=True)
-        time.sleep(1.05)
+    path = "tools/recheck.txt" if os.path.exists("tools/recheck.txt") else "tools/songs.txt"
+    for s in list(read_list(path))[part::parts]:
+        found = years_until(s)
+        if found is None:
+            word = "NOANSWER"
+        else:
+            word = "EARLIER " if found and min(found) < s["year"] else "OK      " if found else "UNKNOWN "
+        print(word, s["year"], "|", dict(sorted((found or {}).items())), "|", s["artist"], "-", s["title"], flush=True)
+        time.sleep(1.1)
 
 
 if __name__ == "__main__":

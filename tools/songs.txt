@@ -368,7 +368,6 @@
 1959|Owe Thörnqvist|Varm korv boogie|s
 1959|Lill-Babs|Är du kär i mej ännu, Klas-Göran?|s
 1960|Siw Malmkvist|Tunna skivor|s
-1962|Monica Zetterlund|Sakta vi gå genom stan|s
 1963|Monica Zetterlund|En gång i Stockholm|s
 1964|Sven-Ingvars|Fröken Fräken|s
 1965|Hep Stars|Cadillac|s
@@ -403,7 +402,6 @@
 1977|Forbes|Beatles|s
 1978|ABBA|Summer Night City|s
 1978|Björn Skifs|Det blir alltid värre framåt natten|s
-1978|Ulf Lundell|Snart kommer änglarna att landa|s
 1978|Mikael Wiehe|Titanic (Andraklasspassagerarens sista sång)|s
 1979|ABBA|Gimme! Gimme! Gimme! (A Man After Midnight)|s
 1979|ABBA|Chiquitita|s
@@ -435,7 +433,6 @@
 1987|Triad|Tänd ett ljus|s
 1988|Roxette|Listen to Your Heart|s
 1988|Tommy Körberg|Stad i ljus|s
-1989|Orup|Regn hos mig|s
 1989|Eva Dahlgren|Ängeln i rummet|s
 1989|Tommy Nilsson|En dag|s
 1989|Jerry Williams|Did I Tell You|s
@@ -458,16 +455,13 @@
 1994|Rednex|Cotton Eye Joe|s
 1994|GES|När vi gräver guld i USA|s
 1994|Nordman|Vandraren|s
-1994|Tommy Nilsson|Öppna din dörr|s
 1994|Roxette|Sleeping in My Car|s
 1995|Jan Johansen|Se på mej|s
 1996|The Cardigans|Lovefool|s
 1996|One More Time|Den vilda|s
 1996|Gyllene Tider|Gå & fiska!|s
 1997|Kent|Om du var här|s
-1997|Robyn|Show Me Love|s
 1997|Blond|Bara hon älskar mig|s
-1997|Magnus Uggla|Kung för en dag|s
 1998|The Cardigans|My Favourite Game|s
 1998|Emilia|Big Big World|s
 1998|Meja|All 'Bout the Money|s
@@ -493,7 +487,6 @@
 2004|Gyllene Tider|En sten vid en sjö i en skog|s
 2005|Martin Stenmarck|Las Vegas|s
 2005|Linda Bengtzing|Alla flickor|s
-2005|Timbuktu|Alla vill till himmelen men ingen vill dö|s
 2005|Nanne Grönvall|Håll om mig|s
 2006|Basshunter|Boten Anna|s
 2006|Carola|Evighet|s
