@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Check videos</title>
+<style>body{font:15px/1.4 monospace;margin:12px}#p{display:flex;flex-wrap:wrap;gap:4px}#p iframe{width:200px;height:200px;border:0}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<!-- Loads every candidate in YouTube's own player and lists the ones it refuses to play on this site.
+     Open with ?set=aaaa0044&from=0&to=400 -->
+<button id="go">Start check</button><p id="s">not started</p><pre id="out"></pre><div id="p"></div>
+<script>
+const q = new URLSearchParams(location.search), PLAYERS = 8, out = {}, late = [];
+let ids = [], next = 0, done = 0, apiReady;
+const api = new Promise(r => { window.onYouTubeIframeAPIReady = r; });
+document.head.append(Object.assign(document.createElement("script"), { src: "https://www.youtube.com/iframe_api" }));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+async function lane(n) {
+  const el = document.createElement("div"); document.getElementById("p").append(el);
+  let failed = 0;
+  const p = await new Promise(r => { const x = new YT.Player(el, { width: 200, height: 200, playerVars: { origin: location.origin, playsinline: 1 },
+    events: { onReady: () => r(x), onError: e => { failed = e.data; } } }); });
+  p.mute();
+  while (next < ids.length) {
+    const id = ids[next++];
+    failed = 0; p.loadVideoById(id);
+    let ok = false;
+    for (let t = 0; t < 40 && !failed && !ok; t++) {
+      await wait(150);
+      const d = p.getVideoData && p.getVideoData();
+      ok = d && d.video_id === id && p.getDuration() > 0 && t > 3;
+    }
+    if (failed) out[id] = failed; else if (!ok) late.push(id);
+    p.stopVideo(); done++;
+    document.getElementById("s").textContent = `${done} of ${ids.length}, refused ${Object.keys(out).length}, no answer ${late.length}`;
+  }
+}
+document.getElementById("go").onclick = async () => {
+  const pool = await (await fetch("pool.json", { cache: "no-store" })).json();
+  ids = [...new Set(Object.values(pool[q.get("set") || "aaaa0044"]).flat())].slice(+(q.get("from") || 0), +(q.get("to") || 1e9));
+  await api;
+  await Promise.all([...Array(PLAYERS).keys()].map(lane));
+  document.getElementById("p").remove();
+  document.getElementById("s").textContent = `finished ${done}`;
+  document.getElementById("out").textContent = "REFUSED " + Object.entries(out).map(([k, v]) => k + (v === 150 || v === 101 ? "" : ":" + v)).join(" ") + "\nNOANSWER " + late.join(" ");
+};
+</script>
