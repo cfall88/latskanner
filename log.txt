@@ -1,0 +1,19 @@
+OK       1958 | {1958: 1} | Ritchie Valens - La Bamba
+OK       1966 | {1966: 2} | The Beach Boys - Good Vibrations
+OK       1969 | {1969: 1} | The Archies - Sugar, Sugar
+OK       1974 | {1974: 6} | George McCrae - Rock Your Baby
+EARLIER  1980 | {1979: 1, 1980: 7} | Bob Marley & The Wailers - Could You Be Loved
+OK       1984 | {1984: 2} | Alphaville - Forever Young
+OK       1985 | {1985: 4} | Kate Bush - Running Up That Hill (A Deal with God)
+OK       1990 | {1990: 28} | Snap! - The Power
+NOANSWER 1997 | {} | Hanson - MMMBop
+EARLIER  2003 | {2002: 2, 2003: 27} | 50 Cent - In da Club
+NOANSWER 2008 | {} | Duffy - Mercy
+NOANSWER 2015 | {} | Lukas Graham - 7 Years
+OK       1960 | {1960: 2} | Siw Malmkvist - Tunna skivor
+OK       1973 | {1973: 4} | ABBA - Ring Ring
+OK       1985 | {1985: 1} | Kikki Danielsson - Bra vibrationer
+OK       1994 | {1994: 12} | Rednex - Cotton Eye Joe
+OK       2000 | {2000: 2} | The Hives - Hate to Say I Told You So
+OK       2009 | {2009: 4} | Malena Ernman - La voix
+OK       2016 | {2016: 1} | Laleh - Bara få va mig själv
