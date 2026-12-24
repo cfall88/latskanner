@@ -1,0 +1,20 @@
+OK       1956 | {1956: 2} | Elvis Presley - Hound Dog
+NOANSWER 1964 | {} | Roy Orbison - Oh, Pretty Woman
+EARLIER  1967 | {1966: 1, 1967: 1} | The Turtles - Happy Together
+OK       1971 | {1971: 1} | Bill Withers - Ain't No Sunshine
+NOANSWER 1978 | {} | Dire Straits - Sultans of Swing
+EARLIER  1983 | {1982: 1, 1983: 2} | Eurythmics - Sweet Dreams (Are Made of This)
+OK       1985 | {1985: 8} | Dire Straits - Money for Nothing
+OK       1987 | {1987: 2} | The Pogues - Fairytale of New York
+OK       1995 | {1995: 7} | Coolio - Gangsta's Paradise
+EARLIER  2001 | {2000: 1, 2001: 5} | Nickelback - How You Remind Me
+OK       2006 | {2006: 20} | Gnarls Barkley - Crazy
+EARLIER  2012 | {2011: 1, 2012: 1} | The Lumineers - Ho Hey
+OK       2021 | {2021: 5} | Måneskin - Zitti e buoni
+OK       1970 | {1970: 1} | Björn & Benny - Hej, gamle man!
+OK       1978 | {1978: 1} | Mikael Wiehe - Titanic (Andraklasspassagerarens sista sång)
+OK       1989 | {1989: 4} | Eva Dahlgren - Ängeln i rummet
+OK       1998 | {1998: 17} | Emilia - Big Big World
+UNKNOWN  2005 | {} | Nanne Grönvall - Håll om mig
+OK       2012 | {2012: 6} | First Aid Kit - Emmylou
+OK       2025 | {2025: 3} | KAJ - Bara bada bastu
