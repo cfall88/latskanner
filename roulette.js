@@ -167,7 +167,9 @@ async function spin() {
 
 // If YouTube refuses every version of a song, the pocket quietly gets another one.
 async function bringSong(pocket, id) {
-  for (let i = 0; i < 6; i++) {
+  for (let i = 0; i < 3; i++) {
+    if (i) await new Promise(r => setTimeout(r, 700));      // go easy on YouTube
+    if (id !== turnId) return;
     const w = G.wheel[pocket];
     hear(w.i);
     let ok;
@@ -261,7 +263,7 @@ function draw() {
   } else if (ph === "listen") {
     title(G.slot == null ? "När kom låten?" : `${Game.place(p.line, G.slot)}?`);
     const say = { waiting: "Låten startar.", slow: "Kommer det reklam? Visa videon så går det att hoppa över den.",
-      blocked: "Webbläsaren väntar på ett tryck innan ljudet får starta.", offline: "Ingen kontakt med YouTube. Kontrollera internet och byt låt.",
+      blocked: "Webbläsaren väntar på ett tryck innan ljudet får starta.", offline: "YouTube svarar inte. Kontrollera internet och tryck på Byt låt.",
       ended: "Låten är slut." }[sound];
     text($("sub"), say || (G.slot == null ? "Tryck på ett plus på tidslinjen där låten passar in." : "Du kan ändra dig tills du låser."));
     buttons([
