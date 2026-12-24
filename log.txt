@@ -1,0 +1,20 @@
+OK       1955 | {1955: 1} | Little Richard - Tutti Frutti
+OK       1961 | {1961: 2} | Elvis Presley - Can't Help Falling in Love
+OK       1967 | {1967: 2} | Van Morrison - Brown Eyed Girl
+OK       1970 | {1970: 2} | Black Sabbath - Paranoid
+OK       1977 | {1977: 3} | Bonnie Tyler - It's a Heartache
+OK       1982 | {1982: 4} | Laura Branigan - Gloria
+OK       1984 | {1984: 4} | Stevie Wonder - I Just Called to Say I Love You
+OK       1987 | {1987: 16} | Whitney Houston - I Wanna Dance with Somebody (Who Loves Me)
+EARLIER  1993 | {1992: 12, 1993: 39} | Haddaway - What Is Love
+EARLIER  1999 | {1998: 1, 1999: 6} | Bomfunk MC's - Freestyler
+EARLIER  2005 | {2004: 1, 2005: 21} | Crazy Frog - Axel F
+OK       2011 | {2011: 23} | Rihanna - We Found Love
+OK       2019 | {2019: 4} | Tones And I - Dance Monkey
+UNKNOWN  1969 | {} | Tommy Körberg - Judy, min vän
+NOANSWER 1976 | {} | ABBA - Fernando
+UNKNOWN  1987 | {} | Triad - Tänd ett ljus
+OK       1997 | {1997: 3} | Kent - Om du var här
+OK       2005 | {2005: 6} | Martin Stenmarck - Las Vegas
+OK       2012 | {2012: 34} | Loreen - Euphoria
+OK       2023 | {2023: 11} | Loreen - Tattoo
