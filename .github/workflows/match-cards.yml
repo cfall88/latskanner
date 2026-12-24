@@ -1,0 +1,46 @@
+name: Match cards
+
+# Finds the YouTube videos for the cards and puts the result on the branch "data".
+on:
+  workflow_dispatch:
+    inputs:
+      sets:
+        description: Box numbers from the card address, separated by commas
+        default: aaaa0044
+  push:
+    branches: [main]
+    paths:
+      - tools/match_cards.py
+      - .github/workflows/match-cards.yml
+
+permissions:
+  contents: write
+
+concurrency: match-cards
+
+jobs:
+  match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet requests ytmusicapi
+      - name: Match
+        env:
+          SETS: ${{ inputs.sets || 'aaaa0044' }}
+        run: |
+          mkdir -p out
+          python tools/match_cards.py 2>&1 | tee out/log.txt
+      - name: Save on the data branch
+        if: always()
+        run: |
+          cd out
+          git init -q -b data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Card matches from run ${{ github.run_number }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" data
