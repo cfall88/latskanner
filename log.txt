@@ -1,0 +1,19 @@
+OK       1956 | {1956: 1} | Johnny Cash - I Walk the Line
+OK       1964 | {1964: 3} | The Beatles - A Hard Day's Night
+OK       1968 | {1968: 3} | Marvin Gaye - I Heard It Through the Grapevine
+EARLIER  1972 | {1971: 1, 1972: 2} | Neil Young - Heart of Gold
+OK       1978 | {1978: 1} | John Travolta & Olivia Newton-John - You're the One That I Want
+OK       1983 | {1983: 4} | Lionel Richie - All Night Long (All Night)
+OK       1985 | {1985: 3} | Simple Minds - Don't You (Forget About Me)
+EARLIER  1988 | {1987: 1} | The Proclaimers - I'm Gonna Be (500 Miles)
+OK       1995 | {1995: 6} | Oasis - Wonderwall
+EARLIER  2002 | {2001: 1, 2002: 9} | Avril Lavigne - Complicated
+EARLIER  2006 | {2005: 4, 2006: 15} | Shakira - Hips Don't Lie
+OK       2013 | {2013: 7} | Miley Cyrus - Wrecking Ball
+OK       2022 | {2022: 19} | Taylor Swift - Anti-Hero
+UNKNOWN  1971 | {} | Family Four - Vita vidder
+OK       1979 | {1979: 1} | Ted Gärdestad - Satellit
+UNKNOWN  1990 | {} | Ainbusk - Jag mötte Lassie
+OK       1998 | {1998: 14} | Meja - All 'Bout the Money
+OK       2006 | {2006: 15} | Basshunter - Boten Anna
+OK       2013 | {2013: 31} | Avicii - Wake Me Up
