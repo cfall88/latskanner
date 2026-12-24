@@ -1,0 +1,19 @@
+OK       1957 | {1957: 1} | Buddy Holly - That'll Be the Day
+OK       1965 | {1965: 1} | Tom Jones - It's Not Unusual
+NOANSWER 1969 | {} | Elvis Presley - Suspicious Minds
+OK       1973 | {1973: 8} | Pink Floyd - Money
+OK       1979 | {1979: 4} | Electric Light Orchestra - Don't Bring Me Down
+OK       1984 | {1984: 2} | Wham! - Wake Me Up Before You Go-Go
+OK       1985 | {1985: 3} | Modern Talking - Cheri, Cheri Lady
+EARLIER  1989 | {1988: 1, 1989: 15} | Madonna - Like a Prayer
+EARLIER  1995 | {1994: 1, 1995: 16} | Shaggy - Boombastic
+EARLIER  2003 | {1999: 1, 2003: 19} | Beyoncé - Crazy in Love
+EARLIER  2007 | {2006: 5, 2007: 24} | MIKA - Grace Kelly
+OK       2014 | {2014: 3} | Mark Ronson - Uptown Funk
+UNKNOWN  1950 | {} | Povel Ramel - Far, jag kan inte få upp min kokosnöt
+OK       1972 | {1972: 1} | Hoola Bandoola Band - Vem kan man lita på?
+UNKNOWN  1981 | {} | Ebba Grön - 800 grader
+OK       1991 | {1991: 2} | Eva Dahlgren - Vem tänder stjärnorna
+UNKNOWN  1999 | {} | Charlotte Perrelli - Tusen och en natt
+OK       2007 | {2007: 48} | Robyn - With Every Heartbeat
+OK       2015 | {2015: 4} | Zara Larsson - Lush Life
