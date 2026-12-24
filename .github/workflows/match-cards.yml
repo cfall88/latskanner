@@ -7,11 +7,6 @@ on:
       sets:
         description: Box numbers from the card address, separated by commas
         default: aaaa0044,aaaa0045
-  push:
-    branches: [main]
-    paths:
-      - tools/match_cards.py
-      - .github/workflows/match-cards.yml
 
 permissions:
   contents: write

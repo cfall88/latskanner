@@ -34,6 +34,13 @@ WRONG_VERSION = re.compile(r"\b(live|karaoke|kar|covers?|covered|remix|instrumen
                            r"reaction|demo|acoustic|akustisk|medley|re-?recorded|session|rehearsal|made famous|"
                            r"in the style of|originally performed|backing track|lullaby|8.?bit|workout|christmas version|"
                            r"classic version|piano version|sing king|tutorial|mashup|konsert|allsång)\b", re.I)
+# Cards where the search picked a live recording or missed the artist's own upload. Checked by hand.
+FIXES = {
+    "aaaa0044": {"70": ["2GogVZiVFxM", "pTLecrGrWY4"]},
+    "aaaa0045": {"10": ["0dzxcnJH-9I", "X886R5ef_Ok"],
+                 "127": ["asbqaAAp7KA", "FHP_hcvbY9c", "2KgMTRdoNak"],
+                 "304": ["Np6x8ZffjjA", "i3MXiTeH_Pg"]},
+}
 local = threading.local()
 
 
@@ -210,6 +217,7 @@ def main():
             rows = list(pool.map(lambda c: match(*c), sorted(cards.items())))
         check[sku] = rows
         cards_out[sku] = {str(x["card"]): [p["id"] for p in x["picks"]] for x in rows if x.get("picks")}
+        cards_out[sku].update(FIXES.get(sku, {}))
         weak = [x for x in rows if not x.get("picks") or x["picks"][0]["score"] < 0.95]
         print(sku, "matched", len(cards_out[sku]), "of", len(cards), "| to check by eye:", len(weak))
         for x in weak[:60]:
