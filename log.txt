@@ -1,0 +1,19 @@
+OK       1958 | {1958: 2} | Chuck Berry - Johnny B. Goode
+OK       1965 | {1965: 2} | Sam the Sham & The Pharaohs - Wooly Bully
+NOANSWER 1969 | {} | David Bowie - Space Oddity
+OK       1973 | {1973: 1} | Bob Dylan - Knockin' on Heaven's Door
+OK       1979 | {1979: 3} | Dschinghis Khan - Dschinghis Khan
+OK       1984 | {1984: 2} | Wham! - Last Christmas
+OK       1985 | {1985: 1} | Bobbysocks! - La det swinge
+OK       1989 | {1989: 2} | Billy Joel - We Didn't Start the Fire
+OK       1996 | {1996: 2} | Fugees - Killing Me Softly With His Song
+OK       2003 | {2003: 3} | The White Stripes - Seven Nation Army
+OK       2008 | {2008: 4} | Kings of Leon - Sex on Fire
+OK       2014 | {2014: 2} | Conchita Wurst - Rise Like a Phoenix
+UNKNOWN  1959 | {} | Owe Thörnqvist - Varm korv boogie
+OK       1973 | {1973: 1} | Ted Gärdestad - Sol, vind och vatten
+UNKNOWN  1984 | {} | Herreys - Diggiloo Diggiley
+NOANSWER 1992 | {} | Lisa Nilsson - Himlen runt hörnet
+OK       2000 | {2000: 5} | Alcazar - Crying at the Discoteque
+OK       2008 | {2008: 3} | Veronica Maggio - Måndagsbarn
+OK       2016 | {2016: 6} | Frans - If I Were Sorry
