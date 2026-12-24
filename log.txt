@@ -1,0 +1,19 @@
+NOANSWER 1958 | {} | The Everly Brothers - All I Have to Do Is Dream
+OK       1966 | {1966: 1} | The Monkees - I'm a Believer
+OK       1969 | {1969: 2} | Neil Diamond - Sweet Caroline
+OK       1975 | {1975: 3} | KC & The Sunshine Band - That's the Way (I Like It)
+EARLIER  1980 | {1978: 1, 1980: 3} | AC/DC - Back in Black
+OK       1984 | {1984: 3} | Prince - Purple Rain
+EARLIER  1986 | {1985: 1} | The Bangles - Walk Like an Egyptian
+OK       1991 | {1991: 2} | R.E.M. - Losing My Religion
+NOANSWER 1997 | {} | Chumbawamba - Tubthumping
+EARLIER  2003 | {2002: 5, 2003: 12} | Evanescence - Bring Me to Life
+EARLIER  2009 | {2008: 1, 2009: 16} | The Black Eyed Peas - I Gotta Feeling
+OK       2016 | {2016: 4} | Justin Timberlake - Can't Stop the Feeling!
+UNKNOWN  1963 | {} | Monica Zetterlund - En gång i Stockholm
+OK       1975 | {1975: 1} | Björn Skifs - Michelangelo
+NOANSWER 1985 | {} | Ulf Lundell - (Oh la la) Jag vill ha dig
+UNKNOWN  1994 | {} | GES - När vi gräver guld i USA
+OK       2001 | {2001: 4} | Friends - Lyssna till ditt hjärta
+OK       2010 | {2010: 45} | Robyn - Dancing On My Own
+OK       2020 | {2020: 1} | Victor Leksell - Svag
