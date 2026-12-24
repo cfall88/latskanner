@@ -4,9 +4,6 @@ name: Match songs
 # and compares the years with MusicBrainz (result on the branches "years-0" to "years-5").
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [tools/songs.txt, tools/match_songs.py]
 
 permissions:
   contents: write

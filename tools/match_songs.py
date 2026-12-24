@@ -15,6 +15,22 @@ import requests
 import match_cards as mc
 
 MB = {"User-Agent": "latskanner/1.0 ( https://github.com/cfall88/latskanner )"}
+# Picked by hand where the search put a live recording, a remake or a long mix first.
+FIXES = {
+    "Chuck Berry|Johnny B. Goode": ["TReqmJ7iX2M", "Y-9Y4CCIWnM", "CL_c-Nn0uc0"],
+    "Boney M.|Ma Baker": ["2GogVZiVFxM", "-G8urYNrDPs", "pTLecrGrWY4"],
+    "Soft Cell|Tainted Love": ["22mYcScS_88", "XZVpR3Pk-r8", "jjX3sIjdm30"],
+    "Nicole|Ein bißchen Frieden": ["UpiGucQIxnI", "LNrpVRXA4os", "RhUz6iMcRyY", "hp_b-095yPc"],
+    "Secret Garden|Nocturne": ["5OYYCXhvrDY", "y5beWOIecS4", "8olVHTGM0WE"],
+    "Lill Lindfors & Svante Thuresson|Nygammal vals": ["_9BT930OTb0", "92ea16kplXc", "evEB4bO_M5c", "P3HRr9G9c_s"],
+    "George Michael|Careless Whisper": ["gTwn_LoH7ig", "zYkjSbbBpsU", "u8zaaW_AlbE"],
+    "Meat Loaf|I'd Do Anything for Love (But I Won't Do That)": ["BPYnpiJlBBY", "ORifARP8PyY", "8mDWI84FlEg"],
+    "Ulf Lundell|(Oh la la) Jag vill ha dig": ["q1qFN-qjb8w", "O0TTz98pjyA", "t2WeSFxCo_4"],
+    "Jan Johansen|Se på mej": ["9EHg07V48TA", "Hp95B_kHxCg", "gXs4peEN47k"],
+    "Orup|Regn hos mig": ["rO-zkd7Zhe4", "mAFwPJkmPa0", "VY81_FkCI4Y"],
+    "Olsen Brothers|Fly on the Wings of Love": ["5sTQ3k7fJDU", "hA679ewEcHA", "JF8fkHK0AWs"],
+    "Elton John & Dua Lipa|Cold Heart": ["H1pl35KEQoU", "7P6jSZxVTa4", "8_yL7TbcDY0"],
+}
 PARTS = re.compile(r"\s*(?:&|,| and | och | feat\.? | with )\s*")
 
 
@@ -92,7 +108,8 @@ def find_videos():
     with cf.ThreadPoolExecutor(8) as pool:
         for s, (keep, rest) in zip(songs, pool.map(videos, songs)):
             s["picks"], s["rest"] = keep, rest
-    out = [{"t": s["title"], "a": s["artist"], "y": s["year"], "s": s["s"], "v": [p["id"] for p in s["picks"]]} for s in songs if s["picks"]]
+    out = [{"t": s["title"], "a": s["artist"], "y": s["year"], "s": s["s"],
+            "v": FIXES.get(f'{s["artist"]}|{s["title"]}') or [p["id"] for p in s["picks"]]} for s in songs if s["picks"]]
     json.dump(out, open("out/songs.json", "w"), ensure_ascii=False, separators=(",", ":"))
     json.dump(songs, open("out/check.json", "w"), ensure_ascii=False, indent=0)
     print("with video:", len(out))
